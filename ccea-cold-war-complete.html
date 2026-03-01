@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCEA GCSE History – Cold War Complete Learning Resource</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0d1b2a; --midnight:#162032; --slate:#1e3050;
+  --crimson:#c0392b; --gold:#f0a500; --gold-soft:#f7c659;
+  --cream:#f5f0e8; --warm-white:#fdfaf5; --grey:#8a9ab0;
+  --light-grey:#c4cdd8; --success:#27ae60; --danger:#e74c3c;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--navy);color:var(--cream);font-family:'Source Serif 4',Georgia,serif;font-weight:300;min-height:100vh;overflow-x:hidden;}
+
+/* ── HEADER ── */
+header{background:linear-gradient(135deg,var(--midnight) 0%,#09131e 100%);border-bottom:3px solid var(--crimson);padding:1.6rem 2rem;position:relative;overflow:hidden;flex-shrink:0;}
+header::after{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(192,57,43,.1) 0%,transparent 70%);pointer-events:none;}
+.hdr{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.hdr-badge{background:var(--crimson);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.63rem;font-weight:600;letter-spacing:.15em;padding:.28rem .7rem;border-radius:3px;text-transform:uppercase;margin-bottom:.35rem;display:inline-block;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,4vw,2rem);font-weight:900;color:var(--warm-white);line-height:1.1;}
+h1 span{color:var(--gold);}
+.hdr-stats{display:flex;gap:.6rem;flex-wrap:wrap;}
+.stat-chip{background:var(--slate);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:.45rem .85rem;text-align:center;min-width:72px;}
+.stat-chip .sv{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--gold);display:block;line-height:1;}
+.stat-chip .sl{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--grey);letter-spacing:.1em;text-transform:uppercase;}
+
+/* ── NAV ── */
+.tab-nav{background:var(--midnight);border-bottom:1px solid rgba(255,255,255,.06);padding:0 1.5rem;display:flex;overflow-x:auto;scrollbar-width:none;}
+.tab-nav::-webkit-scrollbar{display:none;}
+.tab-btn{background:none;border:none;border-bottom:3px solid transparent;color:var(--grey);cursor:pointer;font-family:'Source Serif 4',serif;font-size:.82rem;padding:.9rem 1.1rem;white-space:nowrap;transition:all .2s;}
+.tab-btn:hover{color:var(--cream);}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:600;}
+
+/* ── MAIN ── */
+main{max-width:1100px;margin:0 auto;padding:1.8rem 1.5rem 3rem;}
+.tab-content{display:none;}
+.tab-content.active{display:block;animation:fadeIn .25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.hidden{display:none!important;}
+
+/* ── SHARED COMPONENTS ── */
+.box{background:var(--midnight);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1.4rem 1.6rem;}
+.box-title{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+.box-title.red{color:var(--crimson);} .box-title.gold{color:var(--gold);} .box-title.green{color:var(--success);} .box-title.blue{color:#5499c7;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem;}
+.grid-1{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-bottom:1.2rem;}
+@media(max-width:700px){.grid-2{grid-template-columns:1fr;}}
+
+/* ── TOPICS TAB ── */
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem;margin-top:1.2rem;}
+.topic-card{background:var(--midnight);border:1px solid rgba(255,255,255,.07);border-radius:8px;cursor:pointer;padding:1.3rem 1.5rem;transition:all .25s;position:relative;overflow:hidden;}
+.topic-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--crimson);transition:width .25s;}
+.topic-card.done::before{background:var(--success);}
+.topic-card:hover{border-color:rgba(240,165,0,.3);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.3);}
+.topic-card:hover::before{width:6px;}
+.tc-num{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--crimson);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.35rem;}
+.topic-card.done .tc-num{color:var(--success);}
+.tc-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--warm-white);margin-bottom:.4rem;line-height:1.3;}
+.tc-date{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--grey);}
+.tc-check{position:absolute;top:.9rem;right:.9rem;width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:transparent;}
+.topic-card.done .tc-check{background:var(--success);border-color:var(--success);color:white;}
+.topic-hint{color:var(--grey);font-size:.83rem;margin-top:.4rem;}
+
+/* ── DETAIL PANEL ── */
+#detail-panel{display:none;animation:fadeIn .3s ease;}
+.panel-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.8rem;flex-wrap:wrap;}
+.panel-badge{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--crimson);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.35rem;}
+.panel-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,4vw,2rem);font-weight:900;color:var(--warm-white);line-height:1.2;}
+.back-btn{background:var(--slate);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:var(--grey);cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:.55rem .95rem;transition:all .2s;white-space:nowrap;}
+.back-btn:hover{color:var(--cream);border-color:rgba(255,255,255,.2);}
+.spec-box{background:linear-gradient(135deg,rgba(192,57,43,.08) 0%,rgba(13,27,42,0) 100%);border:1px solid rgba(192,57,43,.3);border-left:4px solid var(--crimson);border-radius:6px;padding:1.1rem 1.3rem;margin-bottom:1.2rem;}
+.spec-box .spec-lbl{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--crimson);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem;}
+.spec-box p{font-size:.87rem;line-height:1.7;color:var(--light-grey);}
+.key-terms{list-style:none;}
+.key-terms li{border-bottom:1px solid rgba(255,255,255,.05);padding:.5rem 0;font-size:.86rem;line-height:1.5;display:flex;gap:.5rem;}
+.key-terms li:last-child{border-bottom:none;}
+.term-word{color:var(--gold-soft);font-weight:600;min-width:110px;flex-shrink:0;}
+.timeline{list-style:none;position:relative;padding-left:1.4rem;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--crimson),transparent);}
+.timeline li{position:relative;padding:.45rem 0 .45rem .9rem;font-size:.85rem;line-height:1.5;}
+.timeline li::before{content:'';position:absolute;left:-5px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--crimson);border:2px solid var(--navy);}
+.timeline .yr{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);display:block;margin-bottom:.1rem;}
+.causes-effects{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+@media(max-width:500px){.causes-effects{grid-template-columns:1fr;}}
+.ce-col h4{font-family:'JetBrains Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem;}
+.ce-col.causes h4{color:var(--crimson);} .ce-col.effects h4{color:#5499c7;}
+.ce-col ul{list-style:none;}
+.ce-col ul li{font-size:.83rem;line-height:1.5;padding:.28rem 0 .28rem .8rem;border-bottom:1px solid rgba(255,255,255,.04);position:relative;}
+.ce-col ul li::before{content:'▸';position:absolute;left:0;font-size:.63rem;top:.34rem;}
+.ce-col.causes ul li::before{color:var(--crimson);} .ce-col.effects ul li::before{color:#5499c7;}
+.figures-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.65rem;}
+.figure-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:.8rem 1rem;}
+.figure-name{font-family:'Playfair Display',serif;font-size:.88rem;font-weight:700;color:var(--warm-white);margin-bottom:.18rem;}
+.figure-role{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--gold);margin-bottom:.35rem;}
+.figure-desc{font-size:.78rem;line-height:1.5;color:var(--light-grey);}
+.exam-tips{list-style:none;}
+.exam-tips li{background:rgba(240,165,0,.06);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;font-size:.84rem;line-height:1.6;margin-bottom:.55rem;padding:.55rem .85rem;}
+.sq-item{background:var(--midnight);border:1px solid rgba(255,255,255,.07);border-radius:8px;margin-bottom:.75rem;overflow:hidden;}
+.sq-btn{width:100%;background:none;border:none;color:var(--cream);cursor:pointer;font-family:'Source Serif 4',serif;font-size:.88rem;font-weight:300;line-height:1.5;padding:.9rem 1.1rem;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background .2s;}
+.sq-btn:hover{background:rgba(255,255,255,.03);}
+.sq-btn .arr{color:var(--gold);font-size:.78rem;transition:transform .2s;}
+.sq-btn.open .arr{transform:rotate(180deg);}
+.sq-ans{display:none;background:rgba(39,174,96,.06);border-top:1px solid rgba(39,174,96,.2);font-size:.84rem;line-height:1.7;padding:.9rem 1.1rem;color:#aed6a3;}
+.sq-ans.show{display:block;}
+.complete-btn{background:var(--success);border:none;border-radius:6px;color:white;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:600;letter-spacing:.08em;padding:.85rem 1.5rem;text-transform:uppercase;transition:all .2s;margin-top:1.5rem;}
+.complete-btn:hover{background:#219a52;transform:translateY(-1px);}
+.complete-btn.done{background:var(--slate);color:var(--grey);cursor:default;}
+/* Quick quiz shortcut in detail */
+.topic-quiz-btn{background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.3);border-radius:6px;color:var(--gold);cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;letter-spacing:.08em;padding:.7rem 1.3rem;text-transform:uppercase;transition:all .2s;margin-top:.8rem;margin-left:.8rem;}
+.topic-quiz-btn:hover{background:rgba(240,165,0,.18);}
+
+/* ── REVISION TAB ── */
+.rev-section{margin-bottom:2rem;}
+.rev-section h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--gold);margin-bottom:.9rem;padding-bottom:.45rem;border-bottom:1px solid rgba(240,165,0,.2);}
+.ao-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;}
+@media(max-width:600px){.ao-grid{grid-template-columns:1fr;}}
+.ao-card{background:var(--midnight);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1.1rem;}
+.ao-lbl{font-family:'JetBrains Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.45rem;color:var(--gold);}
+.ao-title{font-family:'Playfair Display',serif;font-size:.93rem;font-weight:700;color:var(--warm-white);margin-bottom:.35rem;}
+.ao-desc{font-size:.8rem;line-height:1.6;color:var(--light-grey);}
+.checklist{list-style:none;}
+.checklist li{display:flex;align-items:flex-start;gap:.75rem;font-size:.86rem;line-height:1.6;padding:.42rem 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.checklist li:last-child{border-bottom:none;}
+.checklist input[type="checkbox"]{accent-color:var(--success);cursor:pointer;height:15px;width:15px;flex-shrink:0;margin-top:3px;}
+
+/* ── EXAM SKILLS TAB ── */
+/* (shared .box styling used) */
+
+/* ── QUIZ TAB ── */
+.qz-screens{position:relative;}
+.qz-screen{display:none;}
+.qz-screen.active{display:block;animation:fadeIn .25s ease;}
+
+/* Timer bar */
+.timer-bar-wrap{background:rgba(255,255,255,.06);border-radius:3px;height:6px;margin-bottom:1.4rem;overflow:hidden;}
+.timer-bar{height:100%;background:var(--gold);border-radius:3px;width:100%;transition:width .1s linear,background .3s;}
+.timer-bar.danger{background:var(--crimson);animation:pulse-r .7s infinite alternate;}
+@keyframes pulse-r{from{opacity:1;}to{opacity:.55;}}
+
+/* Select screen */
+.qz-intro{text-align:center;margin:1rem 0 1.5rem;}
+.qz-intro h2{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:var(--warm-white);margin-bottom:.35rem;}
+.qz-intro p{font-size:.86rem;color:var(--grey);line-height:1.6;max-width:520px;margin:0 auto;}
+.mode-row{display:flex;justify-content:center;gap:.5rem;margin-bottom:1.6rem;flex-wrap:wrap;}
+.mode-btn{background:var(--slate);border:2px solid transparent;border-radius:8px;color:var(--grey);cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;letter-spacing:.06em;padding:.5rem 1rem;text-transform:uppercase;transition:all .2s;}
+.mode-btn:hover{color:var(--cream);border-color:rgba(255,255,255,.15);}
+.mode-btn.active{background:var(--crimson);border-color:var(--crimson);color:#fff;}
+.qz-section-lbl{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--grey);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.7rem;}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.small-btn{background:none;border:1px solid rgba(255,255,255,.14);border-radius:5px;color:var(--grey);cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.65rem;padding:.35rem .75rem;transition:all .2s;}
+.small-btn:hover{color:var(--cream);border-color:rgba(255,255,255,.28);}
+.qz-topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.75rem;margin-bottom:1.2rem;}
+.qtc{background:var(--midnight);border:2px solid rgba(255,255,255,.06);border-radius:8px;cursor:pointer;padding:.95rem 1.1rem;transition:all .2s;position:relative;}
+.qtc::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--crimson);border-radius:8px 0 0 8px;}
+.qtc:hover,.qtc.sel{border-color:var(--gold);transform:translateY(-2px);}
+.qtc.sel{background:rgba(240,165,0,.05);}
+.qtc.sel::before{background:var(--gold);}
+.qtc-chk{position:absolute;top:.7rem;right:.8rem;width:17px;height:17px;border-radius:50%;border:2px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:.58rem;color:transparent;transition:all .2s;}
+.qtc.sel .qtc-chk{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+.qtc-num{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--crimson);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.22rem;}
+.qtc.sel .qtc-num{color:var(--gold);}
+.qtc-title{font-family:'Playfair Display',serif;font-size:.88rem;font-weight:700;color:var(--warm-white);line-height:1.3;margin-bottom:.22rem;}
+.qtc-count{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--grey);}
+.start-btn{background:var(--crimson);border:none;border-radius:8px;color:#fff;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;letter-spacing:.08em;padding:.9rem 2rem;text-transform:uppercase;transition:all .2s;width:100%;margin-top:.5rem;}
+.start-btn:hover:not(:disabled){background:#a93226;transform:translateY(-2px);box-shadow:0 6px 20px rgba(192,57,43,.4);}
+.start-btn:disabled{opacity:.32;cursor:not-allowed;transform:none;}
+
+/* Active quiz */
+.qhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;}
+.q-topic-lbl{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--crimson);letter-spacing:.1em;text-transform:uppercase;}
+.q-prog{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--grey);}
+.q-prog span{color:var(--gold);font-weight:600;}
+.pbar-wrap{background:rgba(255,255,255,.06);border-radius:3px;height:4px;margin-bottom:1.3rem;overflow:hidden;}
+.pbar-fill{background:linear-gradient(90deg,var(--crimson),var(--gold));border-radius:3px;height:100%;transition:width .4s ease;}
+.streak-row{display:flex;align-items:center;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+.streak-lbl{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--grey);letter-spacing:.08em;text-transform:uppercase;}
+.sdots{display:flex;gap:4px;}
+.sdot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.09);transition:background .2s;}
+.sdot.on{background:var(--gold);}
+.streak-fire{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--gold);}
+.timer-row{display:flex;justify-content:center;margin-bottom:1.2rem;}
+.timer-circ{width:48px;height:48px;border-radius:50%;background:var(--slate);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--gold);transition:border-color .3s,color .3s;}
+.timer-circ.urgent{border-color:var(--crimson);color:var(--crimson);animation:pulse-circ .5s infinite alternate;}
+@keyframes pulse-circ{from{transform:scale(1);}to{transform:scale(1.08);}}
+.qcard{background:var(--midnight);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:1.6rem 1.8rem;margin-bottom:1.2rem;min-height:90px;}
+.qtype{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem;}
+.qtext{font-family:'Playfair Display',serif;font-size:clamp(.95rem,3vw,1.15rem);font-weight:700;color:var(--warm-white);line-height:1.4;}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1rem;}
+@media(max-width:530px){.opt-grid{grid-template-columns:1fr;}}
+.opt-btn{background:var(--slate);border:2px solid rgba(255,255,255,.07);border-radius:8px;color:var(--cream);cursor:pointer;font-family:'Source Serif 4',serif;font-size:.84rem;font-weight:300;line-height:1.4;padding:.8rem .95rem;text-align:left;transition:all .15s;display:flex;gap:.5rem;align-items:flex-start;}
+.opt-btn:hover:not(:disabled){border-color:var(--gold);background:rgba(240,165,0,.06);}
+.opt-letter{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--gold);font-weight:600;flex-shrink:0;margin-top:2px;}
+.opt-btn.correct{background:rgba(39,174,96,.15);border-color:var(--success);color:#7dcea0;}
+.opt-btn.correct .opt-letter{color:var(--success);}
+.opt-btn.wrong{background:rgba(192,57,43,.15);border-color:var(--crimson);color:#e59090;}
+.opt-btn.wrong .opt-letter{color:var(--crimson);}
+.opt-btn.reveal-ok{background:rgba(39,174,96,.08);border-color:var(--success);}
+.tf-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:1rem;}
+.tf-btn{background:var(--slate);border:2px solid rgba(255,255,255,.07);border-radius:10px;cursor:pointer;font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;padding:1rem;text-align:center;transition:all .15s;}
+.tf-btn.true-b{color:var(--success);}
+.tf-btn.false-b{color:var(--crimson);}
+.tf-btn:hover:not(:disabled){transform:translateY(-2px);border-color:currentColor;}
+.tf-btn.correct{border-color:var(--success);background:rgba(39,174,96,.12);}
+.tf-btn.wrong{border-color:var(--crimson);background:rgba(192,57,43,.12);}
+.feedback{border-radius:8px;font-size:.84rem;line-height:1.7;padding:.85rem 1.05rem;margin-bottom:1rem;display:none;animation:fadeIn .2s ease;}
+.feedback.ok{background:rgba(39,174,96,.08);border:1px solid rgba(39,174,96,.25);color:#7dcea0;}
+.feedback.no{background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.25);color:#e59090;}
+.fb-lbl{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.32rem;display:block;}
+.fb-lbl.ok{color:var(--success);} .fb-lbl.no{color:var(--crimson);}
+.feedback strong{color:var(--warm-white);}
+.next-btn{background:var(--gold);border:none;border-radius:8px;color:var(--navy);cursor:pointer;display:none;font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:700;letter-spacing:.08em;padding:.85rem 2rem;text-transform:uppercase;transition:all .2s;width:100%;}
+.next-btn:hover{background:var(--gold-soft);transform:translateY(-1px);}
+.next-btn.show{display:block;animation:fadeIn .2s ease;}
+
+/* Results screen */
+.res-hero{text-align:center;padding:1.8rem 1rem 1.3rem;}
+.res-grade{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;line-height:1;margin-bottom:.35rem;}
+.res-grade.high{color:var(--gold);} .res-grade.mid{color:#5dade2;} .res-grade.low{color:var(--grey);} .res-grade.fail{color:var(--crimson);}
+.res-lbl{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--grey);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.7rem;}
+.res-pct{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--warm-white);margin-bottom:.3rem;}
+.res-msg{font-size:.88rem;color:var(--light-grey);line-height:1.6;margin-bottom:1.6rem;}
+.res-box{background:var(--midnight);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:1.3rem;margin-bottom:1.1rem;}
+.res-box-title{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.9rem;}
+.bi{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem;}
+.bi:last-child{margin-bottom:0;}
+.bi-label{font-size:.78rem;color:var(--light-grey);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bi-barw{flex:2;background:rgba(255,255,255,.06);border-radius:3px;height:6px;overflow:hidden;}
+.bi-bar{height:100%;border-radius:3px;transition:width .6s ease;}
+.bi-score{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--grey);min-width:35px;text-align:right;}
+.res-btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.rbtn{flex:1;border:none;border-radius:8px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;letter-spacing:.06em;min-width:110px;padding:.85rem 1.1rem;text-transform:uppercase;transition:all .2s;}
+.rbtn.p{background:var(--crimson);color:#fff;}
+.rbtn.p:hover{background:#a93226;transform:translateY(-1px);}
+.rbtn.s{background:var(--slate);color:var(--grey);border:1px solid rgba(255,255,255,.1);}
+.rbtn.s:hover{color:var(--cream);border-color:rgba(255,255,255,.2);}
+.review-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--gold);margin-bottom:.85rem;}
+.rev-item{background:var(--midnight);border:1px solid rgba(255,255,255,.06);border-radius:8px;margin-bottom:.55rem;overflow:hidden;}
+.rev-hdr{align-items:center;cursor:pointer;display:flex;gap:.65rem;padding:.75rem .95rem;}
+.rev-icon{font-size:.82rem;flex-shrink:0;}
+.rev-q{font-size:.81rem;line-height:1.4;flex:1;}
+.rev-body{border-top:1px solid rgba(255,255,255,.05);display:none;font-size:.78rem;line-height:1.7;padding:.75rem .95rem;}
+.rev-body .ya{color:var(--crimson);margin-bottom:.28rem;}
+.rev-body .ca{color:var(--success);}
+.rev-body.open{display:block;}
+#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;}
+@media(max-width:580px){main{padding:1rem;}.qcard{padding:1.2rem 1rem;}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header>
+  <div class="hdr">
+    <div>
+      <div class="hdr-badge">CCEA · Unit 2 · International Relations 1945–2003</div>
+      <h1>The <span>Cold War</span> — Complete Learning Resource</h1>
+    </div>
+    <div class="hdr-stats">
+      <div class="stat-chip"><span class="sv" id="hdr-progress">0/9</span><span class="sl">Topics done</span></div>
+      <div class="stat-chip"><span class="sv" id="hdr-best">—</span><span class="sl">Best score</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="topics">📚 Topics</button>
+  <button class="tab-btn" data-tab="revision">✅ Revision</button>
+  <button class="tab-btn" data-tab="exam">📝 Exam Skills</button>
+  <button class="tab-btn" data-tab="quiz">⚡ Rapid Quiz</button>
+</nav>
+
+<main>
+
+<!-- ══════════════ TOPICS TAB ══════════════ -->
+<div id="tab-topics" class="tab-content active">
+  <div id="topics-list">
+    <p class="topic-hint">Click any topic to open full notes, timelines, key terms &amp; exam tips. Then jump straight to a quiz on that topic.</p>
+    <div class="topics-grid" id="cards-container"></div>
+  </div>
+  <div id="detail-panel"></div>
+</div>
+
+<!-- ══════════════ REVISION TAB ══════════════ -->
+<div id="tab-revision" class="tab-content">
+  <div class="rev-section" style="margin-top:1.2rem;">
+    <h3>Assessment Objectives (CCEA)</h3>
+    <div class="ao-grid">
+      <div class="ao-card"><div class="ao-lbl">AO1</div><div class="ao-title">Knowledge &amp; Understanding</div><div class="ao-desc">Demonstrate knowledge of key features and characteristics of the periods studied. Show WHAT happened and WHY.</div></div>
+      <div class="ao-card"><div class="ao-lbl">AO2</div><div class="ao-title">Explanation &amp; Analysis</div><div class="ao-desc">Explain and analyse events using second-order concepts: cause, consequence, change, continuity, similarity, difference, significance.</div></div>
+      <div class="ao-card"><div class="ao-lbl">AO3</div><div class="ao-title">Source Evaluation</div><div class="ao-desc">Analyse and evaluate sources, considering provenance, content and context to make judgements about historical events.</div></div>
+      <div class="ao-card"><div class="ao-lbl">AO4</div><div class="ao-title">Interpretations</div><div class="ao-desc">Analyse, evaluate and make substantiated judgements about how and why events have been interpreted and represented differently.</div></div>
+    </div>
+  </div>
+  <div class="rev-section">
+    <h3>Cold War Master Checklist</h3>
+    <p style="color:var(--grey);font-size:.82rem;margin-bottom:.9rem;">Tick each item as you revise it — progress is saved in your browser.</p>
+    <ul class="checklist" id="master-checklist"></ul>
+  </div>
+  <div class="rev-section">
+    <h3>Key Themes Across All Topics</h3>
+    <div class="box">
+      <p style="font-size:.86rem;line-height:1.8;color:var(--light-grey);">
+        <strong style="color:var(--cream);">Superpower Rivalry</strong> — The USA and USSR competed for global influence without direct military conflict. Every event tested the limits of this rivalry.<br><br>
+        <strong style="color:var(--cream);">Containment vs. Communism</strong> — US foreign policy aimed to contain the spread of communism. Every flashpoint from Korea to Cuba reflects this tension.<br><br>
+        <strong style="color:var(--cream);">The Nuclear Threat</strong> — Both superpowers developed atomic weapons, creating MAD (Mutually Assured Destruction) that shaped every crisis.<br><br>
+        <strong style="color:var(--cream);">Soviet Control of Eastern Europe</strong> — Hungary 1956, the Berlin Wall 1961, and Czechoslovakia 1968 all show the USSR maintaining its sphere of influence by force or intimidation.<br><br>
+        <strong style="color:var(--cream);">Proxy Wars</strong> — Korea and Vietnam were fought between US/Soviet-backed sides rather than directly between superpowers.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ EXAM SKILLS TAB ══════════════ -->
+<div id="tab-exam" class="tab-content">
+  <div style="margin-top:1.2rem;">
+    <div class="box" style="margin-bottom:1.1rem;">
+      <div class="box-title gold">📋 Unit 2 Exam Format</div>
+      <p style="font-size:.86rem;line-height:1.8;color:var(--light-grey);">
+        <strong style="color:var(--cream);">Unit 2: International Relations 1945–2003</strong> is worth <strong style="color:var(--gold);">40%</strong> of your final GCSE grade.<br>
+        — Examination lasts <strong style="color:var(--cream);">1 hour 15 minutes</strong><br>
+        — You answer <strong style="color:var(--cream);">6 questions</strong><br>
+        — Questions include: short-answer factual recall, source analysis, and extended essay writing<br>
+        — The paper is <strong style="color:var(--cream);">single tier</strong> (all students sit the same paper)
+      </p>
+    </div>
+    <div class="box" style="margin-bottom:1.1rem;">
+      <div class="box-title gold">✍️ Question Types &amp; Strategies</div>
+      <div style="font-size:.86rem;line-height:1.7;color:var(--light-grey);">
+        <p style="margin-bottom:.75rem;"><strong style="color:var(--crimson);">Short Answer (2–4 marks):</strong> Give precise facts. Name, date, place. No analysis needed — just demonstrate knowledge.</p>
+        <p style="margin-bottom:.75rem;"><strong style="color:var(--gold);">Source Questions (4–8 marks):</strong> Use the content of the source AND your own contextual knowledge. Comment on provenance. Don't just describe what it says — explain what it tells us.</p>
+        <p style="margin-bottom:.75rem;"><strong style="color:var(--success);">Essay / Extended Writing (8–12 marks):</strong> Use PEEL: <em>Point → Evidence → Explain → Link back to question.</em> Write 2–3 points, then conclude directly answering the question.</p>
+        <p><strong style="color:#5499c7;">"How far…" / "To what extent…":</strong> Argue both sides before reaching a confident judgement. The examiner rewards a clear, evidenced conclusion — not sitting on the fence.</p>
+      </div>
+    </div>
+    <div class="box" style="margin-bottom:1.1rem;">
+      <div class="box-title gold">💡 Source Evaluation: NEC Framework</div>
+      <div style="font-size:.86rem;line-height:1.7;color:var(--light-grey);">
+        <p style="margin-bottom:.45rem;"><strong style="color:var(--cream);">N — Nature:</strong> What type of source is it? What are the limitations of this type?</p>
+        <p style="margin-bottom:.45rem;"><strong style="color:var(--cream);">E — Emphasis/Origin:</strong> Who produced it? When? In what context? What is their purpose or possible bias?</p>
+        <p><strong style="color:var(--cream);">C — Content:</strong> What does it say or show? Does it match your own knowledge? What might it omit?</p>
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-title gold">🚫 Common Mistakes to Avoid</div>
+      <ul class="exam-tips">
+        <li>Writing everything you know rather than answering the specific question set.</li>
+        <li>On source questions: simply copying the source without using your own knowledge to explain it.</li>
+        <li>Confusing dates — especially mixing up events (e.g. Berlin Blockade 1948 vs. Berlin Wall 1961).</li>
+        <li>In essays: making claims without giving specific evidence (names, dates, events).</li>
+        <li>Forgetting to write a conclusion that directly answers the question in extended writing.</li>
+        <li>Ignoring "how far" wording — always argue both sides before concluding.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ QUIZ TAB ══════════════ -->
+<div id="tab-quiz" class="tab-content">
+  <div class="qz-screens">
+
+    <!-- SELECT -->
+    <div id="qz-select" class="qz-screen active">
+      <div class="qz-intro">
+        <h2>Rapid-Fire Quiz</h2>
+        <p>Choose your mode and topics, then test yourself. Instant feedback on every question with a full breakdown at the end.</p>
+      </div>
+      <div class="mode-row">
+        <button class="mode-btn active" onclick="setMode('timed',this)">⏱ Timed (15s)</button>
+        <button class="mode-btn" onclick="setMode('chill',this)">☕ No Timer</button>
+      </div>
+      <div class="row-between">
+        <span class="qz-section-lbl">Select Topics</span>
+        <div style="display:flex;gap:.5rem;">
+          <button class="small-btn" onclick="selectAll()">Select All</button>
+          <button class="small-btn" onclick="selectNone()">Clear</button>
+        </div>
+      </div>
+      <div class="qz-topics-grid" id="qz-topic-cards"></div>
+      <button class="start-btn" id="qz-start-btn" onclick="startQuiz()" disabled>Start Quiz →</button>
+    </div>
+
+    <!-- ACTIVE QUIZ -->
+    <div id="qz-active" class="qz-screen">
+      <div class="qhdr">
+        <div class="q-topic-lbl" id="q-topic-lbl"></div>
+        <div class="q-prog">Q <span id="q-num">1</span> / <span id="q-tot">10</span></div>
+      </div>
+      <div class="pbar-wrap"><div class="pbar-fill" id="pbar" style="width:0%"></div></div>
+      <div class="streak-row">
+        <span class="streak-lbl">Streak</span>
+        <div class="sdots" id="sdots"></div>
+        <span class="streak-fire" id="sfire"></span>
+      </div>
+      <div class="timer-row" id="timer-row">
+        <div>
+          <div class="timer-circ" id="tcircle">15</div>
+          <div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--grey);margin-top:.18rem;">secs</div>
+        </div>
+      </div>
+      <div class="qcard">
+        <div class="qtype" id="qtype"></div>
+        <div class="qtext" id="qtext"></div>
+      </div>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback">
+        <span class="fb-lbl" id="fb-lbl"></span>
+        <span id="fb-txt"></span>
+      </div>
+      <button class="next-btn" id="next-btn" onclick="nextQ()">Next Question →</button>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="qz-results" class="qz-screen">
+      <div class="res-hero">
+        <div class="res-grade" id="rgrade"></div>
+        <div class="res-lbl" id="rlbl"></div>
+        <div class="res-pct" id="rpct"></div>
+        <div class="res-msg" id="rmsg"></div>
+      </div>
+      <div class="res-box" id="rbreak"></div>
+      <div class="res-btns">
+        <button class="rbtn p" onclick="restartSame()">🔁 Retry Same Topics</button>
+        <button class="rbtn s" onclick="goQzHome()">🏠 Choose Topics</button>
+      </div>
+      <div class="review-title">Review Your Answers</div>
+      <div id="review-list"></div>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<script>
+// ══════════════════════════════════════════════
+//  SHARED DATA — TOPICS
+// ══════════════════════════════════════════════
+const topics = [
+  { id:0, num:"Topic 01", title:"The Break-up of the Allied Powers", dates:"1945–1947",
+    spec:"Students should understand why the wartime alliance between the USA and USSR broke down after 1945, including ideological differences, disagreements at Yalta and Potsdam, and the emergence of the Iron Curtain.",
+    overview:"The USA and USSR had cooperated to defeat Nazi Germany, but their alliance was always uneasy. Deep ideological differences — capitalism vs. communism — meant that once the common enemy was gone, rivalry surfaced quickly. Disagreements at Yalta (February 1945) and Potsdam (July–August 1945) revealed fundamental tensions over the future of Europe, especially Eastern Europe. By 1947, the 'Iron Curtain' divided Europe and the Cold War had begun in earnest.",
+    timeline:[
+      {yr:"Feb 1945", txt:"Yalta Conference — Roosevelt, Churchill, Stalin agree on post-war Europe. Stalin promises free elections in Eastern Europe."},
+      {yr:"May 1945", txt:"Germany surrenders. The common enemy is gone; allied unity begins to fracture."},
+      {yr:"Jul–Aug 1945", txt:"Potsdam Conference — Truman takes a much tougher line with Stalin. Disagreements over reparations and Germany's future."},
+      {yr:"Mar 1946", txt:"Churchill delivers his 'Iron Curtain' speech in Fulton, Missouri."},
+      {yr:"1947", txt:"Communist governments installed across Eastern Europe; Cold War divisions become clear."}
+    ],
+    causes:["Ideological differences: capitalism vs. communism","Soviet desire to control Eastern Europe as a buffer zone","US/UK concerns about Stalin's intentions","Truman's harder line compared to Roosevelt","Disagreements over reparations and Germany"],
+    effects:["Iron Curtain divides Europe into East and West","Formation of rival military alliances later (NATO/Warsaw Pact)","Arms race begins","Germany divided into zones of occupation","Eastern European states become Soviet satellite states"],
+    keyTerms:[
+      {term:"Iron Curtain", def:"Churchill's term for the political and military barrier dividing Soviet-controlled Eastern Europe from the West."},
+      {term:"Satellite State", def:"A country formally independent but under heavy Soviet political and military control."},
+      {term:"Capitalism", def:"An economic system based on private ownership and free markets, supported by the USA."},
+      {term:"Communism", def:"A system of common ownership of the means of production, supported by the USSR."},
+      {term:"Yalta", def:"1945 conference where Allied leaders planned post-war Europe — tensions were already visible."},
+      {term:"Potsdam", def:"1945 conference where disagreements worsened; Truman told Stalin about atomic weapons."}
+    ],
+    figures:[
+      {name:"Harry S. Truman", role:"US President (1945–53)", desc:"Took a much harder line against Stalin than Roosevelt; key architect of containment policy."},
+      {name:"Joseph Stalin", role:"Soviet Leader", desc:"Determined to create a buffer zone in Eastern Europe; distrusted Western intentions."},
+      {name:"Winston Churchill", role:"British PM / Opposition Leader", desc:"Coined 'Iron Curtain'; warned the West about Soviet expansion in his 1946 Fulton speech."}
+    ],
+    examTips:["Be clear on what was AGREED vs DISAGREED at Yalta and Potsdam — examiners love this distinction.","Explain WHY Stalin wanted to control Eastern Europe (buffer zone argument), not just that he did.","If asked 'why did the alliance break down', structure your answer around ideology, conferences, and actions in Eastern Europe."],
+    quiz:[
+      {q:"What were the two main ideological differences between the USA and USSR?", a:"The USA supported capitalism (free markets, private ownership, democracy) while the USSR supported communism (state ownership, one-party rule, equality of wealth). These were fundamentally opposing systems that created deep mistrust."},
+      {q:"What was the 'Iron Curtain' and who coined the phrase?", a:"The Iron Curtain was the term for the political division separating Soviet-controlled Eastern Europe from Western Europe. It was coined by Winston Churchill in his speech at Fulton, Missouri in March 1946."},
+      {q:"Why did Stalin want to control Eastern Europe after 1945?", a:"Stalin wanted a 'buffer zone' of friendly states between the USSR and Western Europe. The USSR had suffered enormously in both World Wars through attacks from the west and sought protection from future invasion."}
+    ]
+  },
+  { id:1, num:"Topic 02", title:"The Truman Doctrine and Marshall Aid", dates:"1947–1952",
+    spec:"Students should understand the aims and impact of the Truman Doctrine (1947) and the Marshall Plan (1948), including why the USA introduced these policies and how the USSR responded.",
+    overview:"In 1947, President Truman announced a major shift in US foreign policy, promising to support 'free peoples' resisting communist takeover — the Truman Doctrine. To back this economically, Secretary of State George Marshall proposed a massive aid programme for war-damaged European nations. The USSR rejected the aid and saw both policies as American imperialism and a direct threat.",
+    timeline:[
+      {yr:"Feb 1947", txt:"Britain informs the USA it can no longer afford to support Greece and Turkey, both threatened by communist forces."},
+      {yr:"Mar 1947", txt:"Truman addresses Congress, announces the Truman Doctrine — USA will support any country threatened by communism."},
+      {yr:"Jun 1947", txt:"Secretary Marshall announces the European Recovery Programme — $13 billion in aid offered."},
+      {yr:"Jul 1947", txt:"Soviet Union rejects Marshall Aid and pressures Eastern European satellite states to do the same."},
+      {yr:"1948", txt:"Marshall Aid begins flowing to 17 Western European nations. The Cominform is established by the USSR in response."}
+    ],
+    causes:["Greece and Turkey threatened by communist forces","Europe economically devastated by WWII — vulnerable to communism","Truman's 'containment' policy — stop communism spreading","US fear that poverty and instability breeds communism"],
+    effects:["$13 billion in US aid rebuilds Western Europe economically","Western Europe aligns with the USA politically and economically","USSR responds with Cominform and Comecon","Europe more clearly divided into US and Soviet spheres","Increased Soviet suspicion of US motives"],
+    keyTerms:[
+      {term:"Truman Doctrine", def:"1947 US policy promising military and economic support to any nation threatened by communist takeover."},
+      {term:"Marshall Plan", def:"US programme (1948) providing $13 billion in aid to rebuild war-damaged European economies."},
+      {term:"Containment", def:"US policy of preventing the further spread of communism — introduced by George Kennan, implemented by Truman."},
+      {term:"Cominform", def:"Soviet information bureau (1947) used to coordinate communist parties across Eastern Europe in response to Marshall Aid."},
+      {term:"Comecon", def:"Soviet economic organisation (1949) — a communist alternative to Marshall Aid for Eastern Europe."},
+      {term:"ERP", def:"European Recovery Programme — the official name for Marshall Aid."}
+    ],
+    figures:[
+      {name:"Harry S. Truman", role:"US President", desc:"Announced the doctrine bearing his name; committed the USA to global containment of communism."},
+      {name:"George Marshall", role:"US Secretary of State", desc:"Proposed the European Recovery Programme; believed that poverty breeds communism."},
+      {name:"George Kennan", role:"US Diplomat", desc:"Wrote the influential 'Long Telegram' arguing Soviet expansion must be contained — intellectual architect of containment."}
+    ],
+    examTips:["Distinguish between the Truman Doctrine (political/military) and Marshall Aid (economic) — they are related but different.","Always explain WHY the USSR rejected Marshall Aid — they saw it as economic imperialism.","The USSR's response (Cominform/Comecon) is just as important as the US policies themselves."],
+    quiz:[
+      {q:"What was the key aim of the Truman Doctrine?", a:"The Truman Doctrine (1947) committed the USA to supporting any free nation resisting communist takeover with military and economic aid. Its key aim was to 'contain' the spread of communism — preventing it from expanding beyond where it already existed."},
+      {q:"Why did the USSR reject Marshall Aid?", a:"Stalin saw Marshall Aid as American economic imperialism — a way for the USA to buy political influence and loyalty across Europe. He feared it would undermine Soviet control of Eastern Europe and draw satellite states towards the USA."},
+      {q:"How did the USSR respond to Marshall Aid?", a:"The USSR set up Cominform (1947) to coordinate communist parties in Europe and ensure they followed Soviet policies. In 1949 it established Comecon — a Soviet economic aid programme to bind Eastern European economies to the USSR."}
+    ]
+  },
+  { id:2, num:"Topic 03", title:"The Berlin Blockade and Airlift", dates:"1948–1949",
+    spec:"Students should understand why the Berlin Blockade occurred, how the West responded with the Airlift, and what the consequences were for relations between the superpowers and the future of Germany.",
+    overview:"Berlin lay deep inside Soviet-controlled East Germany, divided into four zones. When the Western Allies introduced the Deutschmark in June 1948, Stalin responded by blockading all land routes into West Berlin, hoping to force the West out. Rather than risk war, the USA and UK mounted a massive airlift — flying supplies into the city for 11 months. Stalin eventually lifted the blockade in May 1949, handing the West a propaganda victory. The crisis directly led to the formation of NATO and the two German states.",
+    timeline:[
+      {yr:"Jun 1948", txt:"Western Allies introduce Deutschmark (new currency) in their German zones. Stalin sees this as a threat."},
+      {yr:"24 Jun 1948", txt:"Stalin closes all road, rail and canal routes into West Berlin — the Blockade begins."},
+      {yr:"26 Jun 1948", txt:"Western Airlift begins — planes fly supplies into Tempelhof Airport around the clock."},
+      {yr:"Apr 1949", txt:"Formation of NATO — Western nations formally ally against Soviet threat."},
+      {yr:"12 May 1949", txt:"Stalin lifts the blockade — the West had not been forced out. USA wins a major propaganda victory."},
+      {yr:"May/Oct 1949", txt:"Germany formally divided into West Germany (FRG) and East Germany (GDR)."}
+    ],
+    causes:["Introduction of the Deutschmark threatened Soviet currency control","Stalin wanted to force the West out of Berlin","Stalin wanted to prevent West Germany becoming powerful","Increasing superpower tensions since 1945"],
+    effects:["West Berlin remained under Western control — USSR humiliated","Deepened Cold War divisions","Formation of NATO (April 1949)","Germany formally divided into FRG and GDR","USSR tested atomic bomb (1949) — arms race accelerates","USA wins major propaganda victory"],
+    keyTerms:[
+      {term:"Berlin Blockade", def:"Stalin's closure (June 1948–May 1949) of all land routes into West Berlin."},
+      {term:"Berlin Airlift", def:"The Western response — flying supplies into West Berlin by plane, averaging one flight every 3 minutes at peak."},
+      {term:"Deutschmark", def:"New Western currency introduced in 1948 — the immediate trigger for the Blockade."},
+      {term:"NATO", def:"North Atlantic Treaty Organisation (1949) — military alliance of Western nations; 'an attack on one is an attack on all'."},
+      {term:"FRG/GDR", def:"West Germany (Federal Republic of Germany) and East Germany (German Democratic Republic) — formed 1949."},
+      {term:"Tempelhof", def:"West Berlin's main airport, the hub of the Airlift operations."}
+    ],
+    figures:[
+      {name:"Joseph Stalin", role:"Soviet Leader", desc:"Ordered the Blockade; miscalculated Western resolve and was forced to back down in humiliation."},
+      {name:"Harry S. Truman", role:"US President", desc:"Authorised the Airlift; refused to be forced out of Berlin, showing Western determination."},
+      {name:"Gen. Lucius Clay", role:"US Military Governor, Germany", desc:"Organised the logistics of the Airlift from the Western side."}
+    ],
+    examTips:["The Blockade is a brilliant example of superpower rivalry — both sides wanted to win without direct war.","Explain WHY Truman chose the Airlift rather than breaking the blockade by force (risk of direct war with USSR).","The consequences are very important: NATO, the division of Germany, and the propaganda victory for the West."],
+    quiz:[
+      {q:"Why did Stalin impose the Berlin Blockade in 1948?", a:"Stalin imposed the Blockade for several reasons: the West's introduction of the Deutschmark threatened Soviet economic control; he wanted to force the West out of Berlin; and he wanted to prevent West Germany becoming a strong capitalist state on the Soviet border."},
+      {q:"Why did the West choose the Airlift rather than breaking the Blockade by force?", a:"Breaking the Blockade by sending armed convoys through Soviet territory could have triggered a direct military conflict — potentially a third World War. The Airlift maintained Western presence in Berlin while avoiding direct confrontation, and served as a huge propaganda victory."},
+      {q:"What were the main consequences of the Berlin Blockade and Airlift?", a:"(1) West Berlin remained in Western hands — a propaganda defeat for Stalin; (2) Formation of NATO in April 1949; (3) Germany formally divided into FRG and GDR in 1949; (4) Cold War tensions deepened significantly; (5) The USSR tested its own atomic bomb in 1949."}
+    ]
+  },
+  { id:3, num:"Topic 04", title:"The Hungarian Uprising", dates:"1956",
+    spec:"Students should understand the causes of the Hungarian Uprising of 1956, the nature of events including the role of Imre Nagy, the Soviet response, and why the West failed to intervene.",
+    overview:"In October 1956, Hungarians rose in revolt against their Soviet-backed communist government. The uprising was sparked by Khrushchev's de-Stalinisation speech, which raised hopes of greater freedom, combined with resentment of Soviet control. The new reform-minded leader Imre Nagy demanded withdrawal from the Warsaw Pact — a step too far for the USSR. In November 1956, Soviet tanks crushed the revolt. Around 20,000 Hungarians died. The West protested but offered no military help — containment had its limits.",
+    timeline:[
+      {yr:"Feb 1956", txt:"Khrushchev's 'Secret Speech' denounces Stalin; raises hopes of reform across Eastern Europe."},
+      {yr:"Oct 23, 1956", txt:"Hungarians take to the streets of Budapest; Soviet secret police (AVH) buildings attacked."},
+      {yr:"Oct 25, 1956", txt:"Imre Nagy becomes Prime Minister; promises democratic reforms."},
+      {yr:"Oct 28, 1956", txt:"Soviet troops briefly withdraw; Nagy announces Hungary will leave the Warsaw Pact."},
+      {yr:"Nov 4, 1956", txt:"Soviet tanks return with full force; brutal suppression of the uprising begins."},
+      {yr:"Nov 1956", txt:"West protests but offers no military help. ~200,000 Hungarians flee. Nagy captured and later executed."}
+    ],
+    causes:["Khrushchev's de-Stalinisation speech raised hopes of freedom","Long-standing resentment of Soviet occupation and control","Economic hardship under communist system","Desire for multi-party democracy and free elections"],
+    effects:["~20,000 Hungarians killed; 200,000 flee as refugees","Imre Nagy executed in 1958","Soviet control of Eastern Europe brutally reasserted","West's failure to intervene revealed the limits of containment","USSR's reputation damaged internationally"],
+    keyTerms:[
+      {term:"De-Stalinisation", def:"Khrushchev's policy of moving away from Stalin's brutal methods — his 1956 speech raised hopes of reform."},
+      {term:"Imre Nagy", def:"Hungarian reform leader who promised democratic changes and withdrawal from the Warsaw Pact — later executed by the Soviets."},
+      {term:"Warsaw Pact", def:"Soviet-led military alliance (1955) of Eastern European states — equivalent to NATO for the communist bloc."},
+      {term:"AVH", def:"Hungarian secret police — deeply hated symbol of Soviet control; their headquarters were attacked at the start of the uprising."},
+      {term:"Containment", def:"US policy of preventing communism spreading — the failure to help Hungary showed it did NOT mean rolling back communism."},
+      {term:"Suez Crisis", def:"Simultaneous crisis in Egypt (1956) that distracted Western attention and made intervention in Hungary even less likely."}
+    ],
+    figures:[
+      {name:"Imre Nagy", role:"Hungarian PM (1956)", desc:"Led reform movement; fatally announced withdrawal from Warsaw Pact. Executed by the Soviets in 1958."},
+      {name:"Nikita Khrushchev", role:"Soviet Leader", desc:"His de-Stalinisation speech inadvertently encouraged the uprising; then ordered its brutal suppression."},
+      {name:"Dwight Eisenhower", role:"US President", desc:"Condemned the Soviet crackdown but refused military intervention — unwilling to risk nuclear war over Hungary."}
+    ],
+    examTips:["Key lesson: Why did the West not intervene? This shows containment ≠ rollback. The West would not risk nuclear war to free Hungary.","Khrushchev's de-Stalinisation speech is the crucial background cause — it raised expectations that could not be met.","Always connect this event to the broader theme of Soviet control of Eastern Europe (link to Berlin Wall, Czechoslovakia 1968)."],
+    quiz:[
+      {q:"Why did the Hungarian Uprising occur in 1956?", a:"Several causes combined: Khrushchev's de-Stalinisation speech raised hopes that Soviet control might loosen; long-standing resentment of Soviet occupation and the hated secret police (AVH); economic hardship; and inspiration from Polish protests. When Nagy promised genuine reforms including withdrawal from the Warsaw Pact, the USSR saw this as an unacceptable threat."},
+      {q:"Why did the West not send military help to Hungary?", a:"The West condemned the Soviet crackdown but refused military intervention: Hungary was deep inside the Soviet sphere of influence; more importantly, military intervention could escalate into a direct confrontation with the USSR, potentially triggering nuclear war. 'Containment' meant preventing communism spreading — not military intervention to liberate countries already under communist control."},
+      {q:"What were the consequences of the Hungarian Uprising?", a:"Around 20,000 Hungarians were killed and 200,000 fled as refugees. Imre Nagy was later executed. Soviet control of Eastern Europe was brutally reasserted. The West's failure to intervene showed the real limits of containment — the USSR could act within its sphere of influence without fear of Western military response."}
+    ]
+  },
+  { id:4, num:"Topic 05", title:"The Construction of the Berlin Wall", dates:"1961",
+    spec:"Students should understand why the Berlin Wall was built in 1961, the immediate and long-term consequences for Germany and Cold War relations, and what the Wall symbolised in terms of Cold War divisions.",
+    overview:"By 1961, over 3 million East Germans had fled to the West through the 'loophole' of West Berlin. This massive brain drain embarrassed the Soviet Union and threatened the East German economy. On the night of 13 August 1961, workers began sealing the border — first with barbed wire, then concrete. The Berlin Wall divided the city for 28 years, becoming the most powerful symbol of the Iron Curtain.",
+    timeline:[
+      {yr:"1949–1961", txt:"Over 3 million East Germans flee to the West through Berlin — including doctors, engineers, skilled workers."},
+      {yr:"Jun 1961", txt:"Kennedy and Khrushchev meet in Vienna; Khrushchev demands the West leave Berlin — Kennedy refuses."},
+      {yr:"Aug 13, 1961", txt:"Berlin sealed overnight with barbed wire; Western powers take no military action."},
+      {yr:"Aug 1961", txt:"Concrete Wall begins construction, eventually stretching 155 km with watchtowers and death strips."},
+      {yr:"Jun 1963", txt:"President Kennedy visits West Berlin — 'Ich bin ein Berliner' speech shows US solidarity."},
+      {yr:"Aug 1962", txt:"Peter Fechter shot dead attempting to cross — iconic symbol of the Wall's human cost."}
+    ],
+    causes:["3 million+ East Germans had fled to the West, embarrassing the USSR","East Germany losing skilled workers — economic crisis","Khrushchev needed to stop the 'brain drain' without risking war","West Berlin served as a visible showcase of capitalist prosperity"],
+    effects:["Berlin divided; families separated for 28 years","East-West tensions increase dramatically","Becomes the defining symbol of the Cold War and Iron Curtain","At least 140 people killed trying to cross","Kennedy's solidarity visit strengthens Western morale"],
+    keyTerms:[
+      {term:"Brain Drain", def:"The mass emigration of skilled, educated East Germans to the West — a key reason the Wall was built."},
+      {term:"Death Strip", def:"The heavily guarded zone along the Wall, with searchlights, guard dogs, and automatic alarms."},
+      {term:"Checkpoint Charlie", def:"The famous crossing point between East and West Berlin, scene of several confrontations."},
+      {term:"'Ich bin ein Berliner'", def:"Kennedy's declaration of solidarity with West Berlin in his 1963 speech: 'I am a Berliner'."},
+      {term:"Anti-Fascist Protection Wall", def:"The East German government's official name for the Wall — framing it as protection from Western aggression."}
+    ],
+    figures:[
+      {name:"Walter Ulbricht", role:"East German Leader", desc:"Pressured Khrushchev to allow construction; had famously denied any plans to build it weeks before."},
+      {name:"Nikita Khrushchev", role:"Soviet Leader", desc:"Authorised the Wall as a solution to the refugee crisis — preferred a wall to war, but recognised it was a propaganda defeat."},
+      {name:"John F. Kennedy", role:"US President", desc:"Privately accepted the Wall as preferable to military confrontation; visited West Berlin in 1963 to show solidarity."}
+    ],
+    examTips:["The Wall was Khrushchev's pragmatic solution — explain WHY he accepted the propaganda defeat (better than war).","Kennedy's response is nuanced — he privately accepted the Wall rather than risk military confrontation.","Always remember the Wall's symbolic importance: for the West, it PROVED communist failure; for the East, it was a 'protection'."],
+    quiz:[
+      {q:"Why was the Berlin Wall built in 1961?", a:"The Wall was built primarily to stop the mass emigration of East Germans to the West. Between 1949 and 1961, over 3 million East Germans had fled through the 'loophole' of West Berlin — including doctors, engineers and skilled workers. This was both an economic disaster (brain drain) and a propaganda embarrassment for the USSR."},
+      {q:"How did the West respond to the construction of the Berlin Wall?", a:"The Western powers condemned the Wall but took no military action — they privately accepted it as better than military confrontation over West Berlin. President Kennedy visited West Berlin in June 1963, giving his famous 'Ich bin ein Berliner' speech to demonstrate US solidarity."},
+      {q:"What did the Berlin Wall symbolise during the Cold War?", a:"The Wall became the most powerful symbol of the Iron Curtain. For the West, it symbolised communist failure — the East had to literally imprison its citizens to prevent them escaping. For the East German government, it was officially the 'Anti-Fascist Protection Wall'. The at least 140 deaths of those trying to cross highlighted the brutal human cost of Cold War division."}
+    ]
+  },
+  { id:5, num:"Topic 06", title:"Czechoslovakia and the Prague Spring", dates:"1968",
+    spec:"Students should understand the causes of the Prague Spring, Dubček's reforms, the Soviet invasion, the Brezhnev Doctrine, and why the West again failed to intervene. Students should compare this event with Hungary 1956.",
+    overview:"In January 1968, the reformist Alexander Dubček became leader of Czechoslovakia and launched 'socialism with a human face' — relaxing censorship, allowing political debate, and promising greater freedoms. This Prague Spring alarmed the Soviet leadership. On 20–21 August 1968, Warsaw Pact forces invaded Czechoslovakia, crushing the Prague Spring. Brezhnev announced his doctrine: the USSR had the right to intervene in any socialist country where socialism was 'under threat'.",
+    timeline:[
+      {yr:"Jan 1968", txt:"Alexander Dubček becomes Czech leader; announces 'socialism with a human face'."},
+      {yr:"Spring 1968", txt:"Censorship relaxed; political debate flourishes; thousands sign reform petition 'Two Thousand Words'."},
+      {yr:"Jul 1968", txt:"Brezhnev summons Dubček to meetings; demands he reverse reforms. Dubček refuses."},
+      {yr:"Aug 20–21, 1968", txt:"500,000 Warsaw Pact troops invade Czechoslovakia overnight. Citizens protest non-violently."},
+      {yr:"Nov 1968", txt:"Brezhnev Doctrine announced — USSR claims right to intervene in any communist country."},
+      {yr:"Jan 1969", txt:"Student Jan Palach burns himself to death in protest, becoming a martyr of the Prague Spring."}
+    ],
+    causes:["Economic problems and resentment of Soviet control","Dubček's personal commitment to reforming communism","Loosening of censorship encouraged wider demands for freedom","'Two Thousand Words' manifesto alarmed Soviet leadership","Fear in Moscow that reform would spread to other satellite states"],
+    effects:["Prague Spring crushed; Dubček removed and later expelled from party","Brezhnev Doctrine asserts USSR right to intervene in communist states","Jan Palach becomes a symbol of resistance","West protests but again takes no military action","Czechoslovakia remained under hard-line communist rule until 1989"],
+    keyTerms:[
+      {term:"Prague Spring", def:"The period of political liberalisation in Czechoslovakia in 1968 under Dubček — 'socialism with a human face'."},
+      {term:"Dubček", def:"Czech communist leader (1968) who introduced democratic reforms — later removed and expelled from the party."},
+      {term:"Brezhnev Doctrine", def:"Soviet policy (1968) claiming the right to intervene militarily in any communist country where socialism was 'under threat'."},
+      {term:"'Socialism with a human face'", def:"Dubček's phrase for his reform programme — attempting to keep communism but make it more democratic."},
+      {term:"Two Thousand Words", def:"A 1968 manifesto signed by thousands of Czechs calling for faster and deeper reforms — alarmed the Soviet leadership."},
+      {term:"Warsaw Pact", def:"Soviet-led military alliance whose troops carried out the invasion of Czechoslovakia in August 1968."}
+    ],
+    figures:[
+      {name:"Alexander Dubček", role:"Czech Communist Leader", desc:"Introduced 'socialism with a human face'; later forced to reverse reforms and expelled from the party."},
+      {name:"Leonid Brezhnev", role:"Soviet Leader", desc:"Ordered the invasion; announced the doctrine bearing his name justifying Soviet interference in communist states."},
+      {name:"Jan Palach", role:"Czech Student", desc:"Set himself on fire in January 1969 to protest the Soviet occupation — became a symbol of resistance."}
+    ],
+    examTips:["Compare with Hungary 1956 — key similarities (Soviet invasion, West doesn't intervene) but also differences (non-violent resistance, Brezhnev Doctrine).","The Brezhnev Doctrine is crucial — it directly influenced Cold War events until Gorbachev renounced it in 1989.","Explain clearly why the West did not intervene militarily — same reasons as Hungary: nuclear risk, Soviet sphere of influence."],
+    quiz:[
+      {q:"What was the 'Prague Spring' and what did Dubček want to achieve?", a:"The Prague Spring was a period of political liberalisation in Czechoslovakia in early 1968 under the new leader Alexander Dubček. He introduced 'socialism with a human face' — relaxing censorship, allowing greater political debate, promising more democratic freedoms. He wanted to reform communism, not abolish it, but the Soviets saw this as dangerously destabilising."},
+      {q:"What was the Brezhnev Doctrine?", a:"The Brezhnev Doctrine (1968) stated that the USSR had the right and duty to intervene militarily in any communist country where socialism was deemed to be under threat. It effectively stated that once a country became communist, it could never leave the Soviet bloc."},
+      {q:"How was the Prague Spring similar to and different from Hungary 1956?", a:"Similarities: both involved attempts to reform Soviet-style communism; both were crushed by Soviet military force; both saw the West protest but refuse military intervention. Differences: Czech resistance was largely non-violent; Dubček didn't announce Warsaw Pact withdrawal; the Brezhnev Doctrine was explicitly announced after Czechoslovakia; Jan Palach's self-immolation created a different form of martyrdom."}
+    ]
+  },
+  { id:6, num:"Topic 07", title:"The Korean War", dates:"1950–1953",
+    spec:"Students should understand why the Korean War broke out, the roles of the USA, UN, China and USSR, the course of the war including MacArthur's dismissal, and the consequences of the armistice in 1953.",
+    overview:"Korea had been divided at the 38th Parallel in 1945 — communist North (backed by USSR/China) and capitalist South (backed by USA). In June 1950, North Korea invaded the South. The USA, leading a UN force, intervened under Truman's containment policy. US/UN forces pushed North Korea back to the Chinese border — China then entered the war. General MacArthur was controversially dismissed for wanting to use nuclear weapons. An armistice in 1953 restored the original 38th Parallel border.",
+    timeline:[
+      {yr:"1945", txt:"Korea divided at 38th Parallel — North (communist, Soviet-backed) and South (US-backed)."},
+      {yr:"Jun 25, 1950", txt:"North Korea invades South Korea with Soviet-supplied weapons. The Korean War begins."},
+      {yr:"Jun 27, 1950", txt:"UN Security Council (USSR boycotting) votes to defend South Korea. US troops enter the war."},
+      {yr:"Sep 1950", txt:"MacArthur's Inchon landing turns the tide; UN forces push North Korea back towards the Chinese border."},
+      {yr:"Oct 1950", txt:"China sends 300,000 troops into Korea, pushing UN forces back south of the 38th Parallel."},
+      {yr:"Apr 1951", txt:"Truman dismisses MacArthur for publicly calling for use of nuclear weapons against China."},
+      {yr:"Jul 27, 1953", txt:"Armistice signed; war ends where it began — at the 38th Parallel."}
+    ],
+    causes:["Korea divided after WWII; two rival governments","North Korea wanted to reunify Korea under communism","Stalin supplied North Korea with weapons","USA committed to containment — could not allow South Korea to fall","USSR boycotted UN Security Council, allowing UN authorisation"],
+    effects:["Armistice restores 38th Parallel — Korea remains divided to this day","36,000+ Americans killed; millions of Koreans dead or displaced","USA's defence spending massively increased","Chinese involvement alarmed the West","MacArthur's dismissal showed civilian authority over military"],
+    keyTerms:[
+      {term:"38th Parallel", def:"The dividing line between North and South Korea — where the war started and where it ended (and still stands today)."},
+      {term:"General MacArthur", def:"US commander who pushed North Korea to the Chinese border; dismissed by Truman for advocating use of nuclear weapons."},
+      {term:"Proxy War", def:"A conflict where the superpowers back opposing sides without fighting each other directly. Korea is the first major example."},
+      {term:"UN Security Council", def:"Authorised the defence of South Korea — only possible because the USSR was boycotting over China's seat."},
+      {term:"Armistice", def:"The 1953 ceasefire that ended the fighting and restored the original Korean border — technically, no peace treaty has ever been signed."}
+    ],
+    figures:[
+      {name:"Harry S. Truman", role:"US President", desc:"Committed US forces to Korea under containment; controversially dismissed MacArthur to maintain civilian control."},
+      {name:"Gen. MacArthur", role:"UN Commander", desc:"Masterminded the Inchon landing; pushed too far to the Chinese border; dismissed for insubordination."},
+      {name:"Mao Zedong", role:"Chinese Leader", desc:"Sent Chinese 'volunteer' forces into Korea when UN troops approached the Chinese border."},
+      {name:"Kim Il-sung", role:"North Korean Leader", desc:"Launched the invasion of South Korea with Soviet support in June 1950."}
+    ],
+    examTips:["The USSR's boycott of the UN Security Council is crucial — without it, the US could not have obtained UN authorisation.","MacArthur's dismissal shows the civilian vs. military tension — an important detail examiners like.","Address WHY China intervened (fear of US forces on Chinese border; communist solidarity).","The armistice leaving the 38th Parallel unchanged raises the question: was the war a success for the USA?"],
+    quiz:[
+      {q:"Why was the USA able to get UN authorisation to defend South Korea?", a:"The USSR was boycotting the UN Security Council at the time over the issue of China's seat. Because the USSR was absent, it could not use its veto to block the resolution authorising military intervention in Korea. This was a significant mistake by Stalin."},
+      {q:"Why did China enter the Korean War in October 1950?", a:"China entered the war when UN/US forces pushed North Korea back to the Yalu River — the border between North Korea and China. Mao Zedong feared that a US-allied Korea on China's border posed a direct threat. China sent around 300,000 'volunteer' troops, pushing UN forces back below the 38th Parallel."},
+      {q:"Was the Korean War a success for the USA?", a:"This is debatable. On one hand: South Korea was saved from communist takeover, fulfilling the Truman Doctrine; civilian control over the military was demonstrated. On the other hand: the USA failed to 'liberate' North Korea; 36,000+ Americans died; the armistice simply restored the pre-war border; and the war showed the dangerous escalation risk of containment when China intervened."}
+    ]
+  },
+  { id:7, num:"Topic 08", title:"The Vietnam War", dates:"1955–1975",
+    spec:"Students should understand why the USA became involved in Vietnam, the methods used by both sides, why the USA failed to win, the impact of the war on American society and politics, and the significance of the US withdrawal in 1973.",
+    overview:"Vietnam was divided in 1954 — communist North Vietnam and US-backed South Vietnam. The USA feared a 'domino effect'. US involvement escalated under multiple presidents, from advisors under Eisenhower to massive troop deployments under Johnson after the Gulf of Tonkin incident (1964). Despite superior technology, the USA could not defeat the guerrilla tactics of the Viet Cong. Growing anti-war protests, the My Lai massacre, and the Pentagon Papers turned US public opinion against the war. Nixon withdrew US forces in 1973; Saigon fell to North Vietnam in 1975.",
+    timeline:[
+      {yr:"1954", txt:"Vietnam divided at 17th Parallel after French defeat. Geneva Accords promise elections (never held)."},
+      {yr:"1955–1960", txt:"Eisenhower sends military 'advisors' and aid to South Vietnam; Viet Cong insurgency grows."},
+      {yr:"Aug 1964", txt:"Gulf of Tonkin incident — Congress authorises massive escalation."},
+      {yr:"1965–1968", txt:"LBJ escalates to over 500,000 US troops. Bombing campaigns. Guerrilla war continues."},
+      {yr:"Jan 1968", txt:"Tet Offensive — Viet Cong attack 100 cities simultaneously; shocks US public opinion."},
+      {yr:"Mar 1968", txt:"My Lai Massacre — US soldiers kill ~500 unarmed Vietnamese civilians. Revealed 1969."},
+      {yr:"1969–1973", txt:"Nixon's Vietnamisation — gradual withdrawal of US troops, training South Vietnamese to fight."},
+      {yr:"Jan 1973", txt:"Paris Peace Accords — US withdrawal from Vietnam."},
+      {yr:"Apr 1975", txt:"North Vietnam captures Saigon — Vietnam reunified under communism. US containment fails."}
+    ],
+    causes:["Domino Theory — fear communism would spread across South-East Asia","US commitment to containment of communism","Gulf of Tonkin incident provided justification for escalation","South Vietnamese government weak and corrupt — needed US support"],
+    effects:["58,000+ Americans killed; over 2 million Vietnamese dead","US withdraws in humiliation — containment fails in Vietnam","Massive anti-war movement changes American society and politics","Vietnam reunified under communist control in 1975","War Powers Act (1973) limits presidential military power","USA becomes more cautious about military intervention ('Vietnam Syndrome')"],
+    keyTerms:[
+      {term:"Domino Theory", def:"The US belief that if one country fell to communism, neighbouring countries would follow like a row of dominoes."},
+      {term:"Viet Cong", def:"South Vietnamese communist guerrillas who fought against the US-backed South Vietnamese government."},
+      {term:"Gulf of Tonkin", def:"1964 incident — alleged North Vietnamese attack on US ships used by LBJ to justify massive escalation; later disputed."},
+      {term:"Tet Offensive", def:"1968 surprise attack on 100+ South Vietnamese cities; militarily repelled but destroyed US public confidence."},
+      {term:"My Lai Massacre", def:"1968 killing of ~500 unarmed Vietnamese civilians by US troops; revealed in 1969 and devastating for public opinion."},
+      {term:"Vietnamisation", def:"Nixon's policy of gradually withdrawing US troops while training South Vietnamese forces to fight their own war."},
+      {term:"Agent Orange", def:"Chemical defoliant used by the USA to destroy jungle cover; caused lasting health damage."}
+    ],
+    figures:[
+      {name:"Lyndon B. Johnson", role:"US President (1963–69)", desc:"Massively escalated US involvement after Gulf of Tonkin; declining public support led him not to run for re-election."},
+      {name:"Richard Nixon", role:"US President (1969–74)", desc:"Introduced Vietnamisation and eventually withdrew US forces via the Paris Peace Accords (1973)."},
+      {name:"Ho Chi Minh", role:"North Vietnamese Leader", desc:"Led North Vietnam's fight for reunification; inspired the Viet Cong; died in 1969 but his cause ultimately prevailed."},
+      {name:"Vo Nguyen Giap", role:"North Vietnamese General", desc:"Military genius who masterminded Viet Cong guerrilla tactics and the Tet Offensive."}
+    ],
+    examTips:["Explain clearly WHY the USA failed: guerrilla warfare, lack of public support, Tet Offensive's propaganda impact, inability to win 'hearts and minds'.","The Tet Offensive is vital — a US military victory but a devastating propaganda defeat.","CCEA may ask about the impact of Vietnam on US society — think: anti-war protests, My Lai, the draft, Pentagon Papers."],
+    quiz:[
+      {q:"Why did the USA become increasingly involved in Vietnam?", a:"The USA became involved due to the Domino Theory — the fear that if South Vietnam fell to communism, other South-East Asian nations would follow. This drove successive presidents to deepen involvement. Each escalation was justified by the Truman Doctrine's commitment to containing communism."},
+      {q:"Why did the USA fail to win the Vietnam War?", a:"Guerrilla tactics made the Viet Cong extremely difficult to defeat; inability to distinguish Viet Cong from civilians undermined 'hearts and minds'; the Tet Offensive (1968) shattered public confidence; My Lai (1969) caused moral outrage; growing anti-war protests undermined political support; North Vietnam's willingness to sustain massive casualties outlasted US public patience."},
+      {q:"What was the significance of the Tet Offensive?", a:"The Tet Offensive (January 1968) was a massive Viet Cong attack on 100+ South Vietnamese cities. Militarily, US forces repelled it with huge Viet Cong casualties. But it was a devastating propaganda defeat: the US public had been told the war was being won, and Tet proved this was false. It destroyed public trust in government, led LBJ not to seek re-election, and marked the turning point toward US withdrawal."}
+    ]
+  },
+  { id:8, num:"Topic 09", title:"The Cuban Missile Crisis", dates:"1962",
+    spec:"Students should understand the causes of the Cuban Missile Crisis, the events of the 13-day standoff (October 1962), how the crisis was resolved, and its consequences including the improvements in communication and arms control.",
+    overview:"The Cuban Missile Crisis in October 1962 was the closest the Cold War came to nuclear war. The USSR had secretly placed nuclear missiles in Cuba — just 90 miles from the US coast — to defend Cuba following the failed Bay of Pigs invasion and to counter US missiles in Turkey. When US spy planes discovered the missiles, Kennedy chose a naval blockade and secret diplomacy. After 13 terrifying days, Khrushchev agreed to remove the missiles. The crisis led to improved superpower communication and arms control agreements.",
+    timeline:[
+      {yr:"Apr 1961", txt:"Bay of Pigs — US-backed Cuban exiles fail to overthrow Castro. Kennedy humiliated; Cuba seeks Soviet protection."},
+      {yr:"1962", txt:"USSR secretly ships nuclear missiles to Cuba; construction begins."},
+      {yr:"Oct 16, 1962", txt:"US U-2 spy plane photographs Soviet missile sites in Cuba. Kennedy is briefed."},
+      {yr:"Oct 22, 1962", txt:"Kennedy announces the discovery on TV; declares a naval 'quarantine' (blockade) of Cuba."},
+      {yr:"Oct 24, 1962", txt:"Soviet ships approach the blockade line — then turn back. 'We're eyeball to eyeball' (Dean Rusk)."},
+      {yr:"Oct 26–27, 1962", txt:"Secret negotiations; Khrushchev offers to remove missiles in exchange for no-invasion pledge; Kennedy secretly agrees to remove Turkey missiles."},
+      {yr:"Oct 28, 1962", txt:"Crisis ends — Khrushchev announces missile removal. World steps back from nuclear war."},
+      {yr:"Jun 1963", txt:"Moscow–Washington hotline ('red telephone') established for direct superpower communication."},
+      {yr:"Aug 1963", txt:"Partial Nuclear Test Ban Treaty signed — first arms control agreement of the Cold War."}
+    ],
+    causes:["Bay of Pigs (1961) — Cuba feared US invasion; sought Soviet protection","USSR wanted to counter US missiles in Turkey and Italy","Khrushchev wanted to redress nuclear missile gap","Soviet desire to protect communist Cuba as a symbol close to the USA"],
+    effects:["Crisis resolved without war — superpower communication improved","Moscow–Washington hotline established (1963)","Partial Nuclear Test Ban Treaty (1963) — first arms control agreement","Khrushchev weakened in USSR; ousted 1964","Kennedy's reputation enhanced","Beginning of Détente — recognition that nuclear war must be avoided at all costs"],
+    keyTerms:[
+      {term:"Bay of Pigs", def:"April 1961 — failed US-backed invasion of Cuba; humiliated Kennedy and pushed Cuba closer to the USSR."},
+      {term:"Naval Blockade/Quarantine", def:"Kennedy's response — a naval ring around Cuba preventing Soviet ships bringing weapons. Called 'quarantine' to avoid the word 'blockade' (an act of war)."},
+      {term:"ExComm", def:"Executive Committee of the National Security Council — Kennedy's inner circle of advisors during the 13-day crisis."},
+      {term:"MAD", def:"Mutually Assured Destruction — the doctrine that any nuclear exchange would destroy both sides, making nuclear war irrational."},
+      {term:"Hotline", def:"The direct communication link between Washington and Moscow established in June 1963 to prevent accidental nuclear war."},
+      {term:"Partial Test Ban Treaty", def:"1963 agreement banning nuclear tests in the atmosphere, underwater and in space — the first arms control agreement of the Cold War."},
+      {term:"Détente", def:"A relaxation of Cold War tensions, beginning after the Cuban Missile Crisis — both sides recognise the need to avoid nuclear war."}
+    ],
+    figures:[
+      {name:"John F. Kennedy", role:"US President", desc:"Chose blockade over air strike; secretly agreed to remove Turkey missiles; credited with careful handling of the crisis."},
+      {name:"Nikita Khrushchev", role:"Soviet Leader", desc:"Placed missiles in Cuba; eventually backed down in exchange for face-saving concessions; ousted in 1964."},
+      {name:"Fidel Castro", role:"Cuban Leader", desc:"Allowed Soviet missiles on Cuban soil; furious when Khrushchev agreed to remove them without consulting him."},
+      {name:"Robert F. Kennedy", role:"US Attorney General", desc:"JFK's brother and key advisor; conducted secret backchannel negotiations with Soviet ambassador Dobrynin."}
+    ],
+    examTips:["The Cuban Missile Crisis has THREE phases: causes → events (13 days) → consequences. Examiners want all three.","Kennedy's choice of blockade over air strike shows careful thinking — explain WHY (air strike could kill Soviet personnel).","The consequences (hotline, Test Ban Treaty, Détente) are as important as the crisis itself for CCEA.","Who 'won' the crisis? Kennedy got public removal of Cuba missiles; Khrushchev got private removal of Turkey missiles. Argue both sides."],
+    quiz:[
+      {q:"Why did the USSR place nuclear missiles in Cuba?", a:"Several reasons: Cuba sought Soviet protection following the Bay of Pigs invasion (1961); Khrushchev wanted to close the nuclear missile gap — the USA had more missiles and had placed some in Turkey; placing missiles in Cuba would dramatically alter the strategic balance; and Khrushchev may have wanted a bargaining chip to negotiate over Berlin."},
+      {q:"How was the Cuban Missile Crisis resolved?", a:"The crisis was resolved through public and secret diplomacy. Publicly: Khrushchev agreed to remove Soviet missiles from Cuba in exchange for a US public pledge not to invade Cuba. Secretly: Kennedy agreed to remove US nuclear missiles from Turkey within a few months. Both leaders needed to appear to their domestic audiences as if they had not simply capitulated."},
+      {q:"What were the consequences of the Cuban Missile Crisis for superpower relations?", a:"The crisis was a turning point. Both sides had looked into the nuclear abyss and pulled back. Consequences: the Moscow–Washington hotline (1963) was set up for direct communication; the Partial Nuclear Test Ban Treaty (1963) was the first arms control agreement; it began the era of Détente. Khrushchev's perceived climb-down contributed to his removal in 1964."}
+    ]
+  }
+];
+
+const checklist_items = [
+  "I can explain why the Allied powers broke up after 1945",
+  "I can describe the key differences between capitalism and communism",
+  "I know what was agreed and disputed at Yalta and Potsdam",
+  "I can explain the aims of the Truman Doctrine",
+  "I can describe Marshall Aid and its effects on Europe",
+  "I know how the USSR responded to Marshall Aid (Cominform/Comecon)",
+  "I can explain why the Berlin Blockade happened",
+  "I can describe the Berlin Airlift and why it succeeded",
+  "I know the consequences of the Berlin Blockade (NATO, divided Germany)",
+  "I can explain the causes of the Hungarian Uprising 1956",
+  "I can describe how the USSR crushed the Hungarian Uprising",
+  "I can explain why the West did not intervene in Hungary",
+  "I can explain why the Berlin Wall was built in 1961",
+  "I know the immediate and long-term effects of the Berlin Wall",
+  "I can describe what Dubček's 'Prague Spring' aimed to achieve",
+  "I can explain the Brezhnev Doctrine",
+  "I can compare Hungary 1956 with Czechoslovakia 1968",
+  "I know why the Korean War broke out and how it ended",
+  "I can explain why China entered the Korean War",
+  "I can evaluate whether the Korean War was a US success",
+  "I can explain why the USA became involved in Vietnam",
+  "I can describe the Domino Theory",
+  "I can explain why the USA failed to win in Vietnam",
+  "I know the significance of the Tet Offensive and My Lai",
+  "I can explain the causes of the Cuban Missile Crisis",
+  "I can describe the events of the 13-day standoff",
+  "I can explain how and why the crisis was resolved",
+  "I know the consequences of the crisis (hotline, Test Ban Treaty, Détente)"
+];
+
+// ── QUIZ QUESTION BANK ──
+const QUIZ_TOPICS = [
+  {id:0,num:"01",title:"Break-up of Allied Powers",questions:[
+    {type:'mcq',q:"At which 1945 conference did Stalin promise free elections in Eastern Europe?",options:["Casablanca","Tehran","Yalta","Potsdam"],answer:2,explain:"The Yalta Conference (Feb 1945) saw Stalin agree to free elections in Eastern Europe — a promise he never kept."},
+    {type:'mcq',q:"Who coined the phrase 'Iron Curtain' and where?",options:["Truman, Washington D.C.","Churchill, Fulton Missouri","Roosevelt, Yalta","Stalin, Moscow"],answer:1,explain:"Winston Churchill coined 'Iron Curtain' in his famous speech at Fulton, Missouri in March 1946."},
+    {type:'mcq',q:"What is a 'satellite state'?",options:["A country with nuclear weapons","A country formally independent but under heavy Soviet control","A country allied with the USA","An occupied German territory"],answer:1,explain:"A satellite state was formally independent but effectively controlled by the Soviet Union politically and militarily."},
+    {type:'mcq',q:"Why did Stalin want to control Eastern Europe after 1945?",options:["To spread communism to Asia","As a buffer zone protecting the USSR from future invasion","To access warm-water ports","To gain control of German industry"],answer:1,explain:"Stalin wanted a 'buffer zone' of friendly states between the USSR and Western Europe — the USSR had been invaded twice through Eastern Europe in the 20th century."},
+    {type:'tf',q:"The USA and USSR had identical political ideologies, which is why their wartime alliance was so strong.",answer:false,explain:"False. Their ideologies were opposite — the USA championed capitalism and democracy; the USSR championed communism."},
+    {type:'tf',q:"At Potsdam, Truman took a tougher stance against Stalin than Roosevelt had at Yalta.",answer:true,explain:"True. Truman was openly suspicious of Stalin. He also knew about the atomic bomb, giving him a stronger bargaining position."},
+    {type:'tf',q:"By 1947, communist governments had been installed across Eastern Europe.",answer:true,explain:"True. By 1947, Soviet-backed communist governments had taken control across Poland, Czechoslovakia, Hungary, Romania, Bulgaria and East Germany."},
+    {type:'mcq',q:"Churchill's 'Iron Curtain' speech was an early public warning about which developing conflict?",options:["The Korean War","The Space Race","The Cold War","The Vietnam War"],answer:2,explain:"Churchill's 1946 speech was one of the first major public warnings that the Cold War had begun."}
+  ]},
+  {id:1,num:"02",title:"Truman Doctrine & Marshall Aid",questions:[
+    {type:'mcq',q:"In which year was the Truman Doctrine announced?",options:["1945","1946","1947","1948"],answer:2,explain:"The Truman Doctrine was announced in March 1947, when Truman addressed Congress to request aid for Greece and Turkey."},
+    {type:'mcq',q:"What was the key aim of the Truman Doctrine?",options:["To rebuild European economies","To contain the spread of communism","To form NATO","To divide Germany"],answer:1,explain:"The Truman Doctrine committed the USA to supporting any free people resisting communist takeover — its core aim was containment."},
+    {type:'mcq',q:"How much money did the Marshall Plan provide to European nations?",options:["$1 billion","$5 billion","$13 billion","$50 billion"],answer:2,explain:"The Marshall Plan provided approximately $13 billion in US economic aid to 17 Western European nations between 1948–52."},
+    {type:'mcq',q:"What did the USSR set up in 1947 in response to Marshall Aid?",options:["Warsaw Pact","Comecon","Cominform","NATO"],answer:2,explain:"The USSR established Cominform in 1947 to coordinate communist parties across Eastern Europe and resist the influence of Marshall Aid."},
+    {type:'tf',q:"The USSR accepted Marshall Aid to help rebuild its war-damaged economy.",answer:false,explain:"False. Stalin rejected Marshall Aid, seeing it as American economic imperialism. He pressured Eastern European satellite states to refuse it too."},
+    {type:'tf',q:"'Containment' meant rolling back communism where it already existed.",answer:false,explain:"False. Containment meant PREVENTING communism from spreading further — not liberating countries already under communist rule."},
+    {type:'mcq',q:"Which Soviet economic organisation (1949) was a direct rival to Marshall Aid?",options:["Cominform","Comecon","Comintern","Warcomin"],answer:1,explain:"Comecon (Council for Mutual Economic Assistance) was established in 1949 to bind Eastern European economies to the USSR."},
+    {type:'mcq',q:"Who proposed the Marshall Plan?",options:["Dean Acheson","George Kennan","George Marshall","Dean Rusk"],answer:2,explain:"Secretary of State George Marshall announced the European Recovery Programme in June 1947."}
+  ]},
+  {id:2,num:"03",title:"Berlin Blockade & Airlift",questions:[
+    {type:'mcq',q:"In which year did the Berlin Blockade begin?",options:["1945","1947","1948","1949"],answer:2,explain:"The Berlin Blockade began on 24 June 1948, when Stalin closed all road, rail and canal routes into West Berlin."},
+    {type:'mcq',q:"What was the immediate trigger for the Berlin Blockade?",options:["Formation of NATO","Introduction of the Deutschmark","Construction of the Berlin Wall","The Potsdam Conference"],answer:1,explain:"The introduction of the Deutschmark in West Germany in June 1948 was the immediate trigger."},
+    {type:'mcq',q:"What military alliance formed in April 1949, partly due to the Berlin crisis?",options:["Warsaw Pact","SEATO","NATO","ANZUS"],answer:2,explain:"NATO was formed in April 1949. The Berlin crisis demonstrated the need for a formal Western military alliance."},
+    {type:'mcq',q:"Why did the West choose the airlift rather than breaking the blockade by force?",options:["Planes were cheaper","Armed convoys risked direct military conflict with the USSR","The West had no trucks","Berlin had no roads"],answer:1,explain:"Sending armed convoys through Soviet territory risked triggering a third World War. The airlift supplied Berlin without the risk of a shooting war."},
+    {type:'tf',q:"The Berlin Blockade was a propaganda victory for the Soviet Union.",answer:false,explain:"False. The Blockade was a propaganda defeat for the USSR. The Western airlift made the USSR look aggressive and the West look resolute."},
+    {type:'tf',q:"Germany was formally divided into West Germany (FRG) and East Germany (GDR) in 1949.",answer:true,explain:"True. West Germany (FRG) formed in May 1949; East Germany (GDR) followed in October 1949 — a direct consequence of the Berlin crisis."},
+    {type:'mcq',q:"What was the main West Berlin airport used during the Airlift?",options:["Schönefeld","Tegel","Brandenburg","Tempelhof"],answer:3,explain:"Tempelhof Airport was the hub of the Berlin Airlift, with planes landing around the clock."},
+    {type:'tf',q:"After the Berlin Blockade, Cold War divisions between East and West deepened significantly.",answer:true,explain:"True. The Blockade hardened attitudes on both sides, accelerated NATO, led to Germany's formal division, and deepened superpower rivalry."}
+  ]},
+  {id:3,num:"04",title:"Hungarian Uprising 1956",questions:[
+    {type:'mcq',q:"Whose 1956 speech denouncing Stalin encouraged hopes of reform in Eastern Europe?",options:["Stalin","Brezhnev","Khrushchev","Gorbachev"],answer:2,explain:"Khrushchev's 'Secret Speech' in February 1956 denounced Stalin's brutal methods and raised hopes that Soviet control might loosen."},
+    {type:'mcq',q:"Who was the Hungarian reform leader during the 1956 uprising?",options:["Janos Kadar","Mikhail Gorbachev","Imre Nagy","Alexander Dubček"],answer:2,explain:"Imre Nagy became Prime Minister and promised democratic reforms including withdrawal from the Warsaw Pact."},
+    {type:'mcq',q:"What fatal announcement triggered the Soviet invasion of Hungary?",options:["He declared war on the USSR","He allied Hungary with the USA","He announced Hungary would leave the Warsaw Pact","He called for a UN intervention"],answer:2,explain:"Nagy announced Hungary would withdraw from the Warsaw Pact. This was unacceptable to the USSR, which invaded on 4 November 1956."},
+    {type:'mcq',q:"Approximately how many Hungarians fled as refugees after the Soviet crackdown?",options:["20,000","50,000","200,000","500,000"],answer:2,explain:"Around 200,000 Hungarians fled to the West as refugees following the brutal Soviet suppression."},
+    {type:'tf',q:"The USA sent military forces to help Hungary during the 1956 uprising.",answer:false,explain:"False. The USA condemned the Soviet crackdown but offered no military help — intervening in the Soviet sphere risked nuclear war."},
+    {type:'mcq',q:"What happened to Imre Nagy after the Soviet invasion?",options:["He fled to Austria","He became a Soviet puppet leader","He was captured and later executed","He resigned peacefully"],answer:2,explain:"Nagy sought refuge in the Yugoslav embassy but was handed over to Soviet authorities and executed in 1958."},
+    {type:'tf',q:"The Hungarian Uprising showed that US 'containment' meant rolling back communism where it existed.",answer:false,explain:"False. The West's failure to intervene proved containment meant preventing communism from SPREADING — not liberating countries already under communist control."},
+    {type:'mcq',q:"What simultaneous crisis distracted Western attention from Hungary in 1956?",options:["Korean War","Berlin Crisis","Suez Crisis","Vietnam War"],answer:2,explain:"The Suez Crisis (Britain, France and Israel invading Egypt) erupted simultaneously, dividing Western attention."}
+  ]},
+  {id:4,num:"05",title:"The Berlin Wall",questions:[
+    {type:'mcq',q:"In which year was the Berlin Wall constructed?",options:["1956","1959","1961","1963"],answer:2,explain:"Construction of the Berlin Wall began on the night of 13 August 1961."},
+    {type:'mcq',q:"Approximately how many East Germans fled to the West through Berlin between 1949 and 1961?",options:["500,000","1 million","3 million","5 million"],answer:2,explain:"Over 3 million East Germans had fled through the 'loophole' of Berlin — a catastrophic brain drain for East Germany."},
+    {type:'mcq',q:"What was the East German government's official name for the Berlin Wall?",options:["The Iron Curtain","The Freedom Wall","The Anti-Fascist Protection Wall","The Security Barrier"],answer:2,explain:"The East German government called it the 'Anti-Fascist Protection Wall', claiming it protected citizens from Western fascism."},
+    {type:'mcq',q:"What did Kennedy declare in his famous 1963 West Berlin speech?",options:["Tear Down This Wall","Ask Not What Your Country","Ich bin ein Berliner","The Iron Curtain is down"],answer:2,explain:"Kennedy declared 'Ich bin ein Berliner' in June 1963, showing US solidarity with West Berlin."},
+    {type:'tf',q:"The Berlin Wall was built primarily because East Germany was running out of building materials.",answer:false,explain:"False. The Wall was built to stop the massive flow of East Germans escaping to the West — particularly the brain drain of skilled workers."},
+    {type:'tf',q:"At least 140 people were killed attempting to cross the Berlin Wall.",answer:true,explain:"True. At least 140 people were killed trying to cross the Wall during the 28 years it stood (1961–1989)."},
+    {type:'mcq',q:"What famous Cold War crossing point between East and West Berlin became iconic?",options:["Brandenburg Gate","Checkpoint Charlie","Tempelhof Gate","Karl-Marx Passage"],answer:1,explain:"Checkpoint Charlie was the best-known crossing point, scene of several dramatic confrontations including a US/Soviet tank standoff in 1961."},
+    {type:'tf',q:"The Berlin Wall solved Khrushchev's refugee problem but was a propaganda disaster for the USSR.",answer:true,explain:"True. The Wall stopped the flow of East Germans west (solving the economic crisis), but was a propaganda gift to the West — proof that communism had to imprison its citizens to survive."}
+  ]},
+  {id:5,num:"06",title:"Prague Spring 1968",questions:[
+    {type:'mcq',q:"What was the name of the Czech leader who introduced reforms in 1968?",options:["Imre Nagy","Leonid Brezhnev","Alexander Dubček","Vaclav Havel"],answer:2,explain:"Alexander Dubček became Czech communist leader in January 1968 and introduced 'socialism with a human face'."},
+    {type:'mcq',q:"What phrase described Dubček's reform programme?",options:["Freedom with responsibility","Socialism with a human face","Glasnost and Perestroika","Progressive communism"],answer:1,explain:"'Socialism with a human face' — Dubček wanted to keep communism but make it more democratic and humane."},
+    {type:'mcq',q:"When did Warsaw Pact forces invade Czechoslovakia?",options:["March 1968","June 1968","August 1968","November 1968"],answer:2,explain:"On the night of 20–21 August 1968, around 500,000 Warsaw Pact troops invaded Czechoslovakia."},
+    {type:'mcq',q:"What doctrine did Brezhnev announce after the Czechoslovakia invasion?",options:["Truman Doctrine","Domino Theory","Brezhnev Doctrine","Monroe Doctrine"],answer:2,explain:"The Brezhnev Doctrine (1968) stated the USSR had the right to intervene militarily in any communist country where socialism was 'under threat'."},
+    {type:'tf',q:"Czech citizens responded to the Soviet invasion with armed military resistance.",answer:false,explain:"False. Czech resistance was largely non-violent — people stood in front of tanks and staged protests. This contrasted with Hungary 1956."},
+    {type:'mcq',q:"What did student Jan Palach do in January 1969 in protest at the Soviet occupation?",options:["Led an armed uprising","Fled to the West","Set himself on fire in Wenceslas Square","Assassinated a Soviet general"],answer:2,explain:"Jan Palach set himself on fire in Prague's Wenceslas Square on 16 January 1969. He died three days later and became a martyr."},
+    {type:'tf',q:"Like Imre Nagy in 1956, Dubček announced Czechoslovakia would leave the Warsaw Pact — triggering the Soviet invasion.",answer:false,explain:"False. Unlike Nagy, Dubček did NOT announce withdrawal from the Warsaw Pact. His reforms were more moderate, but the Soviets still saw them as dangerously destabilising."},
+    {type:'tf',q:"The West sent military forces to help Czechoslovakia in 1968.",answer:false,explain:"False. As with Hungary in 1956, the West condemned the Soviet invasion but took no military action — nuclear war risk prevented intervention."}
+  ]},
+  {id:6,num:"07",title:"The Korean War",questions:[
+    {type:'mcq',q:"Along which parallel was Korea divided after World War II?",options:["17th Parallel","38th Parallel","DMZ Line","Yalu River"],answer:1,explain:"Korea was divided at the 38th Parallel — communist North Korea (Soviet-backed) and capitalist South Korea (US-backed). This line still divides Korea today."},
+    {type:'mcq',q:"When did North Korea invade South Korea?",options:["June 1948","June 1949","June 1950","June 1951"],answer:2,explain:"North Korea launched its invasion of South Korea on 25 June 1950, beginning the Korean War."},
+    {type:'mcq',q:"Why could the US obtain UN authorisation to defend South Korea?",options:["All nations supported South Korea","The USSR was boycotting the Security Council over China's seat","The UN always supported the USA","China voted in favour"],answer:1,explain:"The USSR was boycotting the UN Security Council in protest over China's seat being held by Taiwan. This meant the USSR could not veto the vote."},
+    {type:'mcq',q:"Why did China enter the Korean War in October 1950?",options:["China had a treaty with North Korea","UN forces approaching the Chinese border threatened China","China wanted UN membership","Stalin directly ordered China to intervene"],answer:1,explain:"Mao feared a US-allied Korea on China's border was a direct threat. When UN forces pushed to the Yalu River, China sent 300,000 'volunteer' troops."},
+    {type:'tf',q:"General MacArthur was dismissed by Truman for publicly advocating the use of nuclear weapons against China.",answer:true,explain:"True. MacArthur publicly called for nuclear weapons and wider war with China — contradicting Truman's policy. Truman fired him in April 1951."},
+    {type:'mcq',q:"How did the Korean War end in 1953?",options:["North Korea surrendered unconditionally","South Korea captured Pyongyang","An armistice restored the 38th Parallel","The UN imposed a peace treaty"],answer:2,explain:"An armistice was signed on 27 July 1953. The border was restored to roughly the 38th Parallel. No formal peace treaty was ever signed."},
+    {type:'tf',q:"The Korean War is considered the first major 'proxy war' of the Cold War.",answer:true,explain:"True. Korea was a proxy war — the superpowers backed opposing sides without directly fighting each other."},
+    {type:'mcq',q:"What was the main outcome of the Korean War for the USA?",options:["North Korea was liberated","South Korea was saved from communist takeover","South Korea fell to communism","The USA withdrew in disgrace"],answer:1,explain:"South Korea was saved from communist takeover — containment succeeded in Korea. However, 36,000+ Americans died and the border was simply restored."}
+  ]},
+  {id:7,num:"08",title:"The Vietnam War",questions:[
+    {type:'mcq',q:"What was the Domino Theory?",options:["A theory about nuclear weapons","The belief that if one country fell to communism, neighbouring countries would follow","A plan for dividing Vietnam","A Soviet strategy for global domination"],answer:1,explain:"The Domino Theory — the belief that if South Vietnam fell to communism, other South-East Asian nations would follow — was the key reason for US involvement."},
+    {type:'mcq',q:"What 1964 incident justified massive US escalation in Vietnam?",options:["Tet Offensive","My Lai Massacre","Gulf of Tonkin Incident","Battle of Dien Bien Phu"],answer:2,explain:"The Gulf of Tonkin incident (August 1964) was used by President Johnson to get Congressional authorisation for massive escalation."},
+    {type:'mcq',q:"Why was the Tet Offensive (1968) significant?",options:["It was a decisive North Vietnamese military victory","It destroyed US public confidence despite being a Viet Cong military defeat","It ended the war","It caused the US to use nuclear weapons"],answer:1,explain:"The Tet Offensive was militarily repelled but was a devastating propaganda defeat — it destroyed US public confidence the war was being won."},
+    {type:'mcq',q:"What was Nixon's 'Vietnamisation' policy?",options:["Invading North Vietnam","Dropping nuclear bombs on Hanoi","Gradually withdrawing US troops while training South Vietnamese forces","Negotiating a communist government for South Vietnam"],answer:2,explain:"Vietnamisation was Nixon's strategy of gradually withdrawing US troops while intensively training South Vietnamese forces to fight their own war."},
+    {type:'tf',q:"The My Lai Massacre involved US soldiers killing around 500 unarmed Vietnamese civilians.",answer:true,explain:"True. In March 1968, US soldiers massacred around 500 unarmed civilians in My Lai. When revealed in 1969, it caused massive outrage and turned the US public against the war."},
+    {type:'mcq',q:"In which year did US forces withdraw from Vietnam under the Paris Peace Accords?",options:["1969","1971","1973","1975"],answer:2,explain:"The Paris Peace Accords were signed in January 1973, leading to US military withdrawal. Saigon fell to North Vietnam in April 1975."},
+    {type:'tf',q:"The USA's involvement in Vietnam was ultimately a success for the policy of containment.",answer:false,explain:"False. Vietnam was a failure for containment — South Vietnam fell to communist North Vietnam in 1975."},
+    {type:'mcq',q:"What chemical defoliant used by the USA in Vietnam caused long-term health damage?",options:["Napalm","Agent Orange","Mustard Gas","White Phosphorus"],answer:1,explain:"Agent Orange was sprayed to destroy jungle cover used by the Viet Cong. It caused serious long-term health conditions for Vietnamese civilians and US veterans."}
+  ]},
+  {id:8,num:"09",title:"Cuban Missile Crisis",questions:[
+    {type:'mcq',q:"In which year did the Cuban Missile Crisis occur?",options:["1959","1961","1962","1964"],answer:2,explain:"The Cuban Missile Crisis took place in October 1962 — 13 days in which the world came closer to nuclear war than at any other point."},
+    {type:'mcq',q:"What was the Bay of Pigs?",options:["A Soviet naval base in Cuba","A failed US-backed invasion of Cuba in 1961","A Cuban air force attack on the USA","A US naval blockade of Cuba"],answer:1,explain:"The Bay of Pigs (April 1961) was a failed attempt by US-backed Cuban exiles to overthrow Castro. The humiliation pushed Cuba closer to the USSR."},
+    {type:'mcq',q:"What response did Kennedy choose to the discovery of Soviet missiles in Cuba?",options:["Air strikes on missile sites","A land invasion of Cuba","A naval blockade ('quarantine')","Direct negotiations with Cuba"],answer:2,explain:"Kennedy chose a naval blockade — preventing Soviet ships from delivering more weapons while keeping diplomatic options open."},
+    {type:'mcq',q:"What did Khrushchev publicly agree to in exchange for ending the crisis?",options:["Removing Soviet influence from Cuba","Removing missiles from Cuba in exchange for a US no-invasion pledge","Withdrawing from the Warsaw Pact","Allowing UN inspection of Soviet nuclear sites"],answer:1,explain:"Publicly, Khrushchev agreed to remove Soviet missiles from Cuba in exchange for Kennedy's public pledge not to invade Cuba. Secretly, Kennedy also agreed to remove US missiles from Turkey."},
+    {type:'tf',q:"Soviet ships crossing the US naval blockade line delivered missiles to Cuba during the crisis.",answer:false,explain:"False. Soviet ships approaching the blockade turned BACK — the most tense moment of the crisis. Dean Rusk famously said 'We're eyeball to eyeball and I think the other fellow just blinked.'"},
+    {type:'tf',q:"The resolution of the Cuban Missile Crisis involved a secret agreement to remove US missiles from Turkey.",answer:true,explain:"True. Kennedy secretly agreed to remove US nuclear missiles from Turkey within a few months — kept secret for decades."},
+    {type:'mcq',q:"What communication line was established between Washington and Moscow after the crisis?",options:["The Cold War Telegraph","The Moscow-Washington Hotline","The Nuclear Phone","The Red Line"],answer:1,explain:"The Moscow-Washington Hotline was established in June 1963, allowing direct communication to prevent future nuclear misunderstandings."},
+    {type:'mcq',q:"What arms control agreement was signed in August 1963 following the Cuban Missile Crisis?",options:["SALT I","Nuclear Non-Proliferation Treaty","Partial Nuclear Test Ban Treaty","INF Treaty"],answer:2,explain:"The Partial Nuclear Test Ban Treaty (August 1963) prohibited nuclear tests in the atmosphere, underwater and in space — the first major arms control agreement."}
+  ]}
+];
+
+// ══════════════════════════════════════════════
+//  SHARED STATE
+// ══════════════════════════════════════════════
+let completed = new Set(JSON.parse(localStorage.getItem('ccea-completed') || '[]'));
+let checklistState = JSON.parse(localStorage.getItem('ccea-checklist') || '{}');
+let bestScore = localStorage.getItem('cwq-best') || '—';
+
+// Quiz state
+let selIds=[], qzMode='timed', questions=[], curQ=0, qzScore=0, streak=0, maxStreak=0;
+let timer=null, timeLeft=15, answered=false, reviewItems=[], topicScores={}, lastSel=[];
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+function init() {
+  document.getElementById('hdr-best').textContent = bestScore === '—' ? '—' : bestScore + '%';
+  updateProgressDisplay();
+  renderTopicCards();
+  renderChecklist();
+  renderQuizTopicCards();
+
+  // Tab nav
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      window.scrollTo(0,0);
+    });
+  });
+}
+
+function updateProgressDisplay() {
+  document.getElementById('hdr-progress').textContent = completed.size + '/9';
+}
+
+// ══════════════════════════════════════════════
+//  TOPICS TAB
+// ══════════════════════════════════════════════
+function renderTopicCards() {
+  document.getElementById('cards-container').innerHTML = topics.map(t => `
+    <div class="topic-card ${completed.has(t.id) ? 'done' : ''}" onclick="openTopic(${t.id})">
+      <div class="tc-check">${completed.has(t.id) ? '✓' : ''}</div>
+      <div class="tc-num">${t.num}</div>
+      <div class="tc-title">${t.title}</div>
+      <div class="tc-date">${t.dates}</div>
+    </div>
+  `).join('');
+}
+
+function openTopic(id) {
+  const t = topics[id];
+  document.getElementById('topics-list').style.display = 'none';
+  const panel = document.getElementById('detail-panel');
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <div class="panel-hdr">
+      <div>
+        <div class="panel-badge">${t.num} · ${t.dates}</div>
+        <div class="panel-title">${t.title}</div>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <button class="back-btn" onclick="closeTopic()">← Back to Topics</button>
+        <button class="topic-quiz-btn" onclick="launchTopicQuiz(${id})">⚡ Quiz This Topic</button>
+      </div>
+    </div>
+    <div class="spec-box"><div class="spec-lbl">📋 CCEA Specification — What You Need to Know</div><p>${t.spec}</p></div>
+    <div class="grid-1"><div class="box"><div class="box-title blue">📖 Overview</div><p style="font-size:.86rem;line-height:1.8;color:var(--light-grey);">${t.overview}</p></div></div>
+    <div class="grid-2">
+      <div class="box"><div class="box-title red">📅 Key Timeline</div><ul class="timeline">${t.timeline.map(e=>`<li><span class="yr">${e.yr}</span>${e.txt}</li>`).join('')}</ul></div>
+      <div class="box"><div class="box-title gold">🔑 Key Terms &amp; Concepts</div><ul class="key-terms">${t.keyTerms.map(k=>`<li><span class="term-word">${k.term}</span><span>${k.def}</span></li>`).join('')}</ul></div>
+    </div>
+    <div class="grid-1"><div class="box"><div class="box-title red">⚖️ Causes &amp; Effects</div><div class="causes-effects"><div class="ce-col causes"><h4>Causes</h4><ul>${t.causes.map(c=>`<li>${c}</li>`).join('')}</ul></div><div class="ce-col effects"><h4>Effects / Consequences</h4><ul>${t.effects.map(e=>`<li>${e}</li>`).join('')}</ul></div></div></div></div>
+    <div class="grid-1"><div class="box"><div class="box-title blue">👤 Key Figures</div><div class="figures-grid">${t.figures.map(f=>`<div class="figure-card"><div class="figure-name">${f.name}</div><div class="figure-role">${f.role}</div><div class="figure-desc">${f.desc}</div></div>`).join('')}</div></div></div>
+    <div class="grid-1"><div class="box"><div class="box-title gold">✍️ Exam Tips (CCEA)</div><ul class="exam-tips">${t.examTips.map(tip=>`<li>${tip}</li>`).join('')}</ul></div></div>
+    <div class="grid-1"><div class="box"><div class="box-title green">🧠 Self-Check Questions — Click to reveal answers</div>${t.quiz.map((q,i)=>`<div class="sq-item"><button class="sq-btn" onclick="toggleSQ(this)"><span>${q.q}</span><span class="arr">▼</span></button><div class="sq-ans">${q.a}</div></div>`).join('')}</div></div>
+    <button class="complete-btn ${completed.has(id)?'done':''}" onclick="markComplete(${id},this)">${completed.has(id)?'✓ Topic Completed':'✓ Mark as Completed'}</button>
+  `;
+  window.scrollTo(0,0);
+}
+
+function closeTopic() {
+  document.getElementById('detail-panel').style.display = 'none';
+  document.getElementById('topics-list').style.display = 'block';
+  renderTopicCards();
+}
+
+function markComplete(id, btn) {
+  if (completed.has(id)) return;
+  completed.add(id);
+  localStorage.setItem('ccea-completed', JSON.stringify([...completed]));
+  updateProgressDisplay();
+  btn.textContent = '✓ Topic Completed';
+  btn.classList.add('done');
+}
+
+function toggleSQ(btn) {
+  btn.nextElementSibling.classList.toggle('show');
+  btn.classList.toggle('open');
+}
+
+function launchTopicQuiz(topicId) {
+  // Switch to quiz tab and pre-select this topic
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelector('[data-tab="quiz"]').classList.add('active');
+  document.getElementById('tab-quiz').classList.add('active');
+  // Pre-select topic
+  selIds = [topicId];
+  renderQuizTopicCards();
+  document.getElementById('qz-start-btn').disabled = false;
+  showQzScreen('qz-select');
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════════════════
+//  REVISION TAB
+// ══════════════════════════════════════════════
+function renderChecklist() {
+  document.getElementById('master-checklist').innerHTML = checklist_items.map((item, i) => `
+    <li><input type="checkbox" id="cl-${i}" ${checklistState[i]?'checked':''} onchange="toggleCheck(${i},this)"><label for="cl-${i}">${item}</label></li>
+  `).join('');
+}
+function toggleCheck(i, el) {
+  checklistState[i] = el.checked;
+  localStorage.setItem('ccea-checklist', JSON.stringify(checklistState));
+}
+
+// ══════════════════════════════════════════════
+//  QUIZ TAB
+// ══════════════════════════════════════════════
+function setMode(m, el) {
+  qzMode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function renderQuizTopicCards() {
+  document.getElementById('qz-topic-cards').innerHTML = QUIZ_TOPICS.map(t => `
+    <div class="qtc${selIds.includes(t.id)?' sel':''}" id="qtc${t.id}" onclick="toggleQzTopic(${t.id})">
+      <div class="qtc-chk">✓</div>
+      <div class="qtc-num">Topic ${t.num}</div>
+      <div class="qtc-title">${t.title}</div>
+      <div class="qtc-count">${t.questions.length} questions</div>
+    </div>
+  `).join('');
+}
+
+function toggleQzTopic(id) {
+  const i = selIds.indexOf(id);
+  i === -1 ? selIds.push(id) : selIds.splice(i, 1);
+  renderQuizTopicCards();
+  document.getElementById('qz-start-btn').disabled = selIds.length === 0;
+}
+
+function selectAll() { selIds = QUIZ_TOPICS.map(t => t.id); renderQuizTopicCards(); document.getElementById('qz-start-btn').disabled = false; }
+function selectNone() { selIds = []; renderQuizTopicCards(); document.getElementById('qz-start-btn').disabled = true; }
+
+function shuffle(a) { return [...a].sort(() => Math.random() - .5); }
+
+function startQuiz() {
+  lastSel = [...selIds];
+  questions = []; topicScores = {};
+  selIds.forEach(id => {
+    const t = QUIZ_TOPICS[id];
+    topicScores[id] = { title: t.title, correct: 0, total: 0 };
+    t.questions.forEach(q => questions.push({...q, topicId: id, topicTitle: t.title}));
+  });
+  questions = shuffle(questions);
+  curQ = 0; qzScore = 0; streak = 0; maxStreak = 0; reviewItems = [];
+  document.getElementById('q-tot').textContent = questions.length;
+  document.getElementById('timer-row').style.display = qzMode === 'timed' ? 'flex' : 'none';
+  showQzScreen('qz-active');
+  renderQ();
+}
+
+function renderQ() {
+  const q = questions[curQ];
+  answered = false;
+  clearInterval(timer);
+  document.getElementById('q-topic-lbl').textContent = q.topicTitle;
+  document.getElementById('q-num').textContent = curQ + 1;
+  document.getElementById('pbar').style.width = ((curQ / questions.length) * 100) + '%';
+  document.getElementById('feedback').style.display = 'none';
+  document.getElementById('next-btn').classList.remove('show');
+  renderStreak();
+  if (q.type === 'mcq') {
+    document.getElementById('qtype').textContent = 'Multiple Choice';
+    const lets = ['A','B','C','D'];
+    document.getElementById('opts').innerHTML = `<div class="opt-grid">${q.options.map((o,i) => `<button class="opt-btn" onclick="answerMCQ(${i},this,${q.answer})" data-idx="${i}"><span class="opt-letter">${lets[i]}</span><span>${o}</span></button>`).join('')}</div>`;
+  } else {
+    document.getElementById('qtype').textContent = 'True or False';
+    document.getElementById('opts').innerHTML = `<div class="tf-grid"><button class="tf-btn true-b" onclick="answerTF(true,this,${q.answer})">✓ True</button><button class="tf-btn false-b" onclick="answerTF(false,this,${q.answer})">✗ False</button></div>`;
+  }
+  document.getElementById('qtext').textContent = q.q;
+  if (qzMode === 'timed') startTimer(q);
+}
+
+function startTimer(q) {
+  timeLeft = 15;
+  const c = document.getElementById('tcircle');
+  c.classList.remove('urgent'); c.textContent = 15;
+  timer = setInterval(() => {
+    timeLeft--;
+    c.textContent = timeLeft;
+    if (timeLeft <= 5) c.classList.add('urgent');
+    if (timeLeft <= 0) { clearInterval(timer); if (!answered) timeUp(q); }
+  }, 1000);
+}
+
+function timeUp(q) {
+  answered = true; streak = 0; topicScores[q.topicId].total++;
+  reviewItems.push({q:q.q, correct:false, yours:'Time ran out', correct_ans:getAns(q)});
+  showFb(false, `⏱ Time's up! Correct answer: <strong>${getAns(q)}</strong>. ${q.explain}`);
+  disableAll(); revealCorrect(q);
+  document.getElementById('next-btn').classList.add('show');
+  renderStreak();
+}
+
+function answerMCQ(chosen, btn, correct) {
+  if (answered) return;
+  answered = true; clearInterval(timer);
+  const q = questions[curQ]; const ok = chosen === correct;
+  topicScores[q.topicId].total++;
+  if (ok) {
+    btn.classList.add('correct'); qzScore++; streak++; maxStreak = Math.max(maxStreak, streak);
+    topicScores[q.topicId].correct++;
+    reviewItems.push({q:q.q, correct:true, yours:q.options[chosen], correct_ans:getAns(q)});
+    showFb(true, `✓ Correct! ${q.explain}`);
+  } else {
+    btn.classList.add('wrong'); streak = 0;
+    reviewItems.push({q:q.q, correct:false, yours:q.options[chosen], correct_ans:getAns(q)});
+    showFb(false, `✗ Not quite. Correct: <strong>${q.options[correct]}</strong>. ${q.explain}`);
+    revealCorrect(q);
+  }
+  disableAll();
+  document.getElementById('next-btn').classList.add('show');
+  renderStreak();
+}
+
+function answerTF(chosen, btn, correct) {
+  if (answered) return;
+  answered = true; clearInterval(timer);
+  const q = questions[curQ]; const ok = chosen === correct;
+  topicScores[q.topicId].total++;
+  if (ok) {
+    btn.classList.add('correct'); qzScore++; streak++; maxStreak = Math.max(maxStreak, streak);
+    topicScores[q.topicId].correct++;
+    reviewItems.push({q:q.q, correct:true, yours:chosen?'True':'False', correct_ans:getAns(q)});
+    showFb(true, `✓ Correct! ${q.explain}`);
+  } else {
+    btn.classList.add('wrong'); streak = 0;
+    reviewItems.push({q:q.q, correct:false, yours:chosen?'True':'False', correct_ans:getAns(q)});
+    showFb(false, `✗ Not quite. Answer was <strong>${correct?'True':'False'}</strong>. ${q.explain}`);
+  }
+  disableAll();
+  document.getElementById('next-btn').classList.add('show');
+  renderStreak();
+}
+
+function getAns(q) { return q.type === 'mcq' ? q.options[q.answer] : q.answer ? 'True' : 'False'; }
+function revealCorrect(q) {
+  if (q.type !== 'mcq') return;
+  document.querySelectorAll('.opt-btn').forEach(b => { if (parseInt(b.dataset.idx) === q.answer) b.classList.add('reveal-ok'); });
+}
+function disableAll() { document.querySelectorAll('.opt-btn,.tf-btn').forEach(b => b.disabled = true); }
+function showFb(ok, txt) {
+  const fb = document.getElementById('feedback');
+  const lbl = document.getElementById('fb-lbl');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  lbl.className = 'fb-lbl ' + (ok ? 'ok' : 'no');
+  lbl.textContent = ok ? '✓ Correct!' : '✗ Incorrect';
+  document.getElementById('fb-txt').innerHTML = txt;
+  fb.style.display = 'block';
+}
+function renderStreak() {
+  document.getElementById('sdots').innerHTML = Array.from({length:10}, (_,i) => `<div class="sdot${i<streak?' on':''}"></div>`).join('');
+  document.getElementById('sfire').textContent = streak >= 3 ? `🔥 ${streak} streak!` : '';
+}
+
+function nextQ() { curQ++; curQ >= questions.length ? showResults() : renderQ(); }
+
+function showResults() {
+  clearInterval(timer);
+  const tot = questions.length, pct = Math.round((qzScore / tot) * 100);
+  if (pct > parseInt(localStorage.getItem('cwq-best') || 0)) {
+    localStorage.setItem('cwq-best', pct);
+    document.getElementById('hdr-best').textContent = pct + '%';
+  }
+  let grade, lbl, msg, cls;
+  if (pct >= 90) { grade='A*'; lbl='Outstanding'; msg='Exceptional! You have thorough command of the Cold War. Well prepared for your CCEA exam.'; cls='high'; }
+  else if (pct >= 80) { grade='A'; lbl='Excellent'; msg='Great result! Strong knowledge across the Cold War. Review any missed questions.'; cls='high'; }
+  else if (pct >= 70) { grade='B'; lbl='Good'; msg='Solid understanding but some gaps to address. Focus on topics where you dropped marks.'; cls='mid'; }
+  else if (pct >= 60) { grade='C'; lbl='Satisfactory'; msg='Passing, but real room to improve. Go back to the topic notes for areas where you struggled.'; cls='mid'; }
+  else if (pct >= 50) { grade='D'; lbl='Needs Work'; msg='More revision needed. Use the learning notes to revisit key facts and timelines.'; cls='low'; }
+  else { grade='U'; lbl='Keep Revising'; msg='Every wrong answer is a learning opportunity. Review the notes and try again!'; cls='fail'; }
+
+  const rg = document.getElementById('rgrade');
+  rg.textContent = grade; rg.className = 'res-grade ' + cls;
+  document.getElementById('rlbl').textContent = lbl;
+  document.getElementById('rpct').textContent = `${qzScore}/${tot} — ${pct}%`;
+  document.getElementById('rmsg').textContent = msg;
+
+  const rows = Object.values(topicScores).filter(t => t.total > 0);
+  document.getElementById('rbreak').innerHTML = `
+    <div class="res-box-title">📊 Performance by Topic</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.61rem;color:var(--grey);margin-bottom:.85rem;">Best streak: 🔥 ${maxStreak}</div>
+    ${rows.map(t => {
+      const p = t.total ? Math.round((t.correct/t.total)*100) : 0;
+      const c = p >= 80 ? '#27ae60' : p >= 60 ? '#f0a500' : '#c0392b';
+      return `<div class="bi"><div class="bi-label">${t.title}</div><div class="bi-barw"><div class="bi-bar" style="width:${p}%;background:${c};"></div></div><div class="bi-score">${t.correct}/${t.total}</div></div>`;
+    }).join('')}`;
+
+  document.getElementById('review-list').innerHTML = reviewItems.map((item, i) => `
+    <div class="rev-item">
+      <div class="rev-hdr" onclick="toggleRev(${i})"><span class="rev-icon">${item.correct?'✅':'❌'}</span><span class="rev-q">${item.q}</span></div>
+      <div class="rev-body" id="rv${i}">${!item.correct?`<div class="ya">Your answer: ${item.yours}</div>`:''}<div class="ca">✓ Correct answer: ${item.correct_ans}</div></div>
+    </div>`).join('');
+
+  showQzScreen('qz-results');
+  if (pct >= 80) launchConfetti();
+  window.scrollTo(0,0);
+}
+
+function toggleRev(i) { document.getElementById('rv'+i).classList.toggle('open'); }
+function restartSame() { selIds = [...lastSel]; startQuiz(); }
+function goQzHome() { showQzScreen('qz-select'); renderQuizTopicCards(); }
+function showQzScreen(id) {
+  document.querySelectorAll('.qz-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ══════════════════════════════════════════════
+//  CONFETTI
+// ══════════════════════════════════════════════
+function launchConfetti() {
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const particles = Array.from({length:120}, () => ({
+    x: Math.random() * canvas.width, y: -10,
+    r: Math.random() * 6 + 3, d: Math.random() * 3 + 1,
+    color: ['#f0a500','#c0392b','#27ae60','#f7c659','#5499c7'][Math.floor(Math.random()*5)],
+    tilt: Math.random() * 10 - 10, tiltAngle: 0, tiltSpeed: Math.random() * 0.1 + 0.05
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      ctx.beginPath(); ctx.lineWidth = p.r; ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x + p.tilt + p.r/4, p.y);
+      ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
+      ctx.stroke();
+      p.y += p.d + Math.sin(frame * 0.05) * 0.5;
+      p.tiltAngle += p.tiltSpeed;
+      p.tilt = Math.sin(p.tiltAngle) * 12;
+    });
+    frame++;
+    if (frame < 200) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+init();
+</script>
+</body>
+</html>
